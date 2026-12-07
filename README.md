@@ -5,6 +5,9 @@
 **MITRE ATT&CK:** [T1546.003 - Event Triggered Execution: WMI Event Subscription](https://attack.mitre.org/techniques/T1546/003/)  
 **Mức độ:** Trung bình - Khá
 
+> **Mới bắt đầu?** Đọc [`docs/00-huong-dan-doc-hieu-va-thuc-hanh.md`](docs/00-huong-dan-doc-hieu-va-thuc-hanh.md)
+> để có lộ trình đọc code, chạy thử và làm bài tập theo từng lab.
+
 Dự án gồm 4 phần chạy được độc lập:
 
 1. **PoC vô hại** tạo permanent WMI subscription trong VM, dùng `CommandLineEventConsumer` / `ActiveScriptEventConsumer` để ghi một marker text.
@@ -183,6 +186,7 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 
 ## Tài liệu
 
+- [`docs/00-huong-dan-doc-hieu-va-thuc-hanh.md`](docs/00-huong-dan-doc-hieu-va-thuc-hanh.md) - hướng dẫn đọc hiểu, lab thực hành, cheat sheet
 - [`docs/01-threat-model.md`](docs/01-threat-model.md) - threat model, tài sản, trust boundary
 - [`docs/02-mechanism.md`](docs/02-mechanism.md) - kiến trúc WMI eventing, vòng đời subscription, event ID
 - [`docs/03-detection-design.md`](docs/03-detection-design.md) - thiết kế detector, bảng rule, scoring
