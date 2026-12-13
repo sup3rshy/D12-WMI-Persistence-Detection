@@ -1,0 +1,18 @@
+{
+  "scenario_id": "B13_av_service_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "B13",
+  "description": "Approved antivirus service audit through NTEventLogEventConsumer.",
+  "tags": [
+    "hard-negative",
+    "eventlog-consumer",
+    "security-ops"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

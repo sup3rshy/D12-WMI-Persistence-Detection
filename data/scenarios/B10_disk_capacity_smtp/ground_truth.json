@@ -1,0 +1,18 @@
+{
+  "scenario_id": "B10_disk_capacity_smtp",
+  "label": 0,
+  "category": "benign",
+  "variant": "B10",
+  "description": "Approved capacity alert: SMTPEventConsumer warns on low disk space.",
+  "tags": [
+    "hard-negative",
+    "smtp-consumer",
+    "capacity"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

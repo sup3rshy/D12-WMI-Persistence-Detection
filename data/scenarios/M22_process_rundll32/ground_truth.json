@@ -1,0 +1,18 @@
+{
+  "scenario_id": "M22_process_rundll32",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V22",
+  "description": "V22 process variant: process trigger launches rundll32 from a user path.",
+  "tags": [
+    "V22",
+    "process-wql",
+    "rundll32"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

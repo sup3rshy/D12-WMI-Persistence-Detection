@@ -157,7 +157,22 @@ def subscriptions_from_repository_helper(scenario: dict) -> Subscription:
 def test_expanded_hard_negatives_stay_below_triage(bundles: dict[str, dict]) -> None:
     """B4-B6 are realistic benign uses that must not become alerts."""
     allowlist = load_allowlist()
-    for name in ("B4_backup_commandline", "B5_disk_alert_smtp", "B6_custom_namespace_ops"):
+    names = [
+        "B4_backup_commandline",
+        "B5_disk_alert_smtp",
+        "B6_custom_namespace_ops",
+        "B7_endpoint_inventory",
+        "B8_patch_compliance",
+        "B9_process_audit",
+        "B10_disk_capacity_smtp",
+        "B11_gpo_refresh",
+        "B12_disk_inventory_namespace",
+        "B13_av_service_audit",
+        "B14_backup_job",
+        "B15_helpdesk_inventory",
+        "B16_ops_disk_heartbeat",
+    ]
+    for name in names:
         result = analyze_bundle(bundles[name], allowlist=allowlist)
         assert result["score"] < 40, (name, result["score"])
         assert result["verdict"] == "benign", (name, result["score"])

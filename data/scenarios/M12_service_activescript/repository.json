@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-17T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Service State Sync",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 5 WHERE TargetInstance ISA 'Win32_Service'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Service State Action",
+      "namespace": "root\\subscription",
+      "class": "ActiveScriptEventConsumer",
+      "properties": {
+        "ScriptingEngine": "VBScript",
+        "ScriptText": "Set fso = CreateObject(\"Scripting.FileSystemObject\")\r\nSet f = fso.CreateTextFile(\"C:\\Windows\\Temp\\nt230_d12_marker.txt\", True)\r\nf.WriteLine \"NT230-D12-MARKER\"\r\nf.Close\r\n"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Service State Sync",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Service State Action",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

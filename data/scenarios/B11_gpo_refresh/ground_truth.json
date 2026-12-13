@@ -1,0 +1,18 @@
+{
+  "scenario_id": "B11_gpo_refresh",
+  "label": 0,
+  "category": "benign",
+  "variant": "B11",
+  "description": "Approved policy refresh: gpupdate.exe runs on a timer.",
+  "tags": [
+    "hard-negative",
+    "commandline-consumer",
+    "group-policy"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

@@ -215,32 +215,58 @@ Output JSON của một subscription:
 
 ## 6. Coverage theo scenario
 
+Bảng đầy đủ 40 scenario, sinh từ `reports/per_scenario.csv`:
+
 | Scenario | Score | Verdict | Rule khớp |
 |---|---:|---|---|
-| B1 builtin SCM | 0 | benign | allow-list |
-| B2 IT log file | 33 | benign | R01, R05, R07 |
-| B3 service audit | 26 | benign | R01, R07, R08 |
-| B4 backup commandline | 35 | benign | R01, R05 |
-| B5 disk alert SMTP | 10 | benign | R01 |
-| B6 custom namespace ops | 39 | benign | R01, R05, R07, R11 |
-| M1 cmd timer | 100 | malicious | R01, R04, R05, R09, R10, R13, R14 |
-| M2 activescript masquerade | 100 | malicious | R01, R05, R06, R07, R08, R09, R10, R13 |
-| M3 encoded PowerShell | 100 | malicious | R01, R02, R04, R07, R08, R09, R13, R14 |
-| M4 custom namespace | 71 | malicious | R01, R04, R05, R10, R11 |
-| M5 network JScript | 100 | malicious | R01, R03, R06, R07, R08, R09, R10, R13 |
-| M6 low-noise | 50 | suspicious | R01, R04, R05 |
-| M7 MOF random names | 91 | malicious | R01, R05, R06, R07, R08, R09, R13 |
-| M8 allow-list clone | 100 | malicious | R01, R05, R06, R07, R08, R09, R10, R13 |
-| M9 registry WQL | 85 | malicious | R01, R04, R05, R07, R09, R13 |
+| `B10_disk_capacity_smtp` | 10 | benign | R01 |
+| `B11_gpo_refresh` | 25 | benign | R01 |
+| `B12_disk_inventory_namespace` | 24 | benign | R05, R01, R11 |
+| `B13_av_service_audit` | 26 | benign | R07, R08, R01 |
+| `B14_backup_job` | 35 | benign | R01, R05 |
+| `B15_helpdesk_inventory` | 35 | benign | R01, R05 |
+| `B16_ops_disk_heartbeat` | 24 | benign | R05, R01, R11 |
+| `B1_builtin_scm` | 0 | benign | allow-list |
+| `B2_it_logfile_monitor` | 33 | benign | R07, R05, R01 |
+| `B3_service_state_audit` | 26 | benign | R07, R08, R01 |
+| `B4_backup_commandline` | 35 | benign | R01, R05 |
+| `B5_disk_alert_smtp` | 10 | benign | R01 |
+| `B6_custom_namespace_ops` | 39 | benign | R07, R05, R01, R11 |
+| `B7_endpoint_inventory` | 33 | benign | R07, R05, R01 |
+| `B8_patch_compliance` | 25 | benign | R01 |
+| `B9_process_audit` | 33 | benign | R07, R05, R01 |
+| `M10_timer_rundll32` | 90 | malicious | R01, R14, R04, R05, R09, R13 |
+| `M11_process_mshta` | 100 | malicious | R03, R01, R04, R07, R08, R09, R13 |
+| `M12_service_activescript` | 95 | malicious | R01, R06, R07, R05, R08, R09, R13 |
+| `M13_process_stop_certutil` | 100 | malicious | R03, R01, R14, R04, R07, R05, R09, R13, R08 |
+| `M14_process_trace_encoded` | 100 | malicious | R01, R02, R04, R07, R09, R13 |
+| `M15_custom_namespace_timer` | 91 | malicious | R01, R04, R10, R05, R09, R13, R11 |
+| `M16_timer_bitsadmin` | 100 | malicious | R03, R01, R04, R05, R09, R13 |
+| `M17_custom_namespace_script` | 100 | malicious | R03, R01, R04, R06, R07, R05, R09, R13, R08, R11 |
+| `M18_allowlist_clone_encoded` | 100 | malicious | R01, R02, R04, R07, R10, R08, R09, R13 |
+| `M19_timer_wscript` | 70 | malicious | R01, R04, R05, R09, R13 |
+| `M1_cmd_marker_timer` | 100 | malicious | R01, R14, R04, R10, R05, R09, R13 |
+| `M20_process_registry_write` | 91 | malicious | R01, R04, R07, R05, R09, R13, R08 |
+| `M21_timer_msiexec` | 75 | malicious | R03, R01, R09, R13 |
+| `M22_process_rundll32` | 95 | malicious | R01, R04, R07, R05, R08, R09, R13 |
+| `M23_timer_schtasks` | 70 | malicious | R01, R04, R05, R09, R13 |
+| `M24_activescript_wscript_shell` | 100 | malicious | R01, R04, R06, R07, R05, R08, R09, R13 |
+| `M2_activescript_masquerade` | 100 | malicious | R01, R06, R07, R10, R05, R08, R09, R13 |
+| `M3_encoded_powershell` | 100 | malicious | R01, R02, R14, R04, R07, R08, R09, R13 |
+| `M4_delayed_custom_namespace` | 71 | malicious | R01, R04, R10, R05, R11 |
+| `M5_network_activescript` | 100 | malicious | R03, R01, R06, R07, R10, R09, R13, R08 |
+| `M6_stealth_low_noise` | 50 | suspicious | R01, R04, R05 |
+| `M7_mof_random_names` | 91 | malicious | R01, R06, R07, R05, R09, R13, R08 |
+| `M8_allowlist_clone` | 100 | malicious | R01, R06, R07, R10, R05, R08, R09, R13 |
+| `M9_registry_wql` | 85 | malicious | R01, R04, R07, R05, R09, R13 |
 
 M6 cho thấy giới hạn của rule-based: nếu attacker dùng SYSTEM, tên trung tính,
 đường dẫn ít bị chú ý và không có process telemetry, tổng điểm chỉ còn 50. Đây
-là lý do detector có thêm ngưỡng triage 40. B6 (39 điểm) là hard negative sát
-ngưỡng, nên 40 không phải ngưỡng tùy ý: hạ xuống 35 sẽ có 2 false positive
-(B4 và B6).
+là lý do detector có thêm ngưỡng triage 40. Các hard negative sát ngưỡng là B6
+(39), B4/B14/B15 (35); hạ ngưỡng xuống 35 sẽ có 4 false positive, xuống 30 có 7.
 
-Ghi chú: score = `min(100, tổng weight)`; M1/M2/M3/M5 có tổng thô lần lượt
-105/110/130/126 nên đều hiển thị 100.
+Ghi chú: score = `min(100, tổng weight)`; các scenario 100 điểm có tổng thô lớn
+hơn 100.
 
 ---
 
@@ -249,7 +275,7 @@ Ghi chú: score = `min(100, tổng weight)`; M1/M2/M3/M5 có tổng thô lần l
 Đo trên máy phân tích (WSL2, Python 3.12.3):
 
 ```
-elapsed≈1 s cho pipeline 15 scenario (generate + evaluate + validation)
+elapsed≈2 s cho pipeline 40 scenario (generate + evaluate + validation)
 maxrss≈30 MB (evaluate)
 ```
 
@@ -260,7 +286,7 @@ trên endpoint có Python.
 
 ## 8. Hạn chế thiết kế
 
-1. Rule weight là chủ quan, được calibrate trên 15 scenario; cần review khi có
+1. Rule weight là chủ quan, được calibrate trên 40 scenario; cần review khi có
    dữ liệu thật. `reports/rule_ablation.csv` và perturbation suite giúp phát hiện
    rule nào thực sự đóng góp.
 2. Parser 5861 dựa trên format text hiện tại của Windows 10/11; thay đổi format

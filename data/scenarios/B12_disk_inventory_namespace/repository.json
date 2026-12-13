@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-17T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\Inventory"
+  ],
+  "filters": [
+    {
+      "name": "Disk Inventory",
+      "namespace": "root\\Inventory",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 900 WHERE TargetInstance ISA 'Win32_LogicalDisk'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Disk Inventory Log",
+      "namespace": "root\\Inventory",
+      "class": "LogFileEventConsumer",
+      "properties": {
+        "LogFilePath": "C:\\ProgramData\\Inventory\\disk.log"
+      },
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Disk Inventory",
+      "filter_namespace": "root\\Inventory",
+      "consumer_name": "Disk Inventory Log",
+      "consumer_namespace": "root\\Inventory",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

@@ -24,9 +24,9 @@ python3 -m pytest -q       # 56 passed
 Kỳ vọng:
 
 ```
-generated 15 scenarios ...
-strict: TP=8 FP=0 TN=6 FN=1 precision=1.000 recall=0.889 f1=0.941 fpr=0.000
-triage: TP=9 FP=0 TN=6 FN=0 precision=1.000 recall=1.000 f1=1.000 fpr=0.000
+generated 40 scenarios ...
+strict: TP=23 FP=0 TN=16 FN=1 precision=1.000 recall=0.958 f1=0.979 fpr=0.000
+triage: TP=24 FP=0 TN=16 FN=0 precision=1.000 recall=1.000 f1=1.000 fpr=0.000
 56 passed
 ```
 
@@ -340,7 +340,7 @@ rồi chạy detector ở cả hai chế độ (`repository` và `events`).
 
 | Bước | Kết quả | File |
 |---|---|---|
-| Offline pipeline | 15 scenario, strict F1 0.941, triage F1 1.000 | `reports/metrics.json` |
+| Offline pipeline | 40 scenario, strict F1 0.979, triage F1 1.000 | `reports/metrics.json` |
 | Validation bổ sung | bootstrap CI, ablation, perturbation, external | `reports/validation.json` |
 | Pytest | 56 passed | `reports/test-results.txt` |
 | Live read-only repository | 1 filter/1 consumer/1 binding | `data/live/repository.json` |

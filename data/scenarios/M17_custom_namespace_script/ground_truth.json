@@ -1,0 +1,19 @@
+{
+  "scenario_id": "M17_custom_namespace_script",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V17",
+  "description": "V17 combination: custom namespace, process trigger and JScript network primitive.",
+  "tags": [
+    "V17",
+    "custom-namespace",
+    "activescript",
+    "network"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

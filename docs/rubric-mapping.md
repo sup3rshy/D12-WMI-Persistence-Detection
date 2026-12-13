@@ -2,7 +2,7 @@
 
 Rubric: `DEV Track - Rubric` trong file đề tài. Tổng 10 điểm.
 Số liệu lấy từ `reports/metrics.json` và `reports/validation.json` (sinh ngày
-2026-11-18, dataset 15 scenario).
+2026-12-13, dataset 40 scenario).
 
 ---
 
@@ -68,28 +68,31 @@ Chưa quay video; đây là hạn chế trình bày, không phải hạn chế k
 | V7 | Tên GUID + process WQL + VBScript dropper (MOF-style) | 91 | malicious |
 | V8 | Tên built-in + class/query/payload khác (allow-list clone) | 100 | malicious |
 | V9 | Registry key-change WQL + command-line marker | 85 | malicious |
+| V10-V24 | 15 family bổ sung: rundll32, mshta, service WQL, process deletion/trace, custom namespace, bitsadmin, JScript, allow-list clone, wscript, reg add, msiexec, schtasks, ActiveScript | 70-100 | malicious |
 | B1 | Built-in SCM thật | 0 | benign |
 | B2 | IT LogFile monitoring | 33 | benign |
 | B3 | NTEventLog service audit | 26 | benign |
 | B4 | Backup `robocopy` dùng CommandLine | 35 | benign |
 | B5 | SMTP disk alert | 10 | benign |
 | B6 | Operations probe trong namespace riêng | 39 | benign |
+| B7-B16 | 10 benign control: inventory, patch, process audit, SMTP, GPO, disk, AV audit, backup, helpdesk, ops | 10-35 | benign |
 
 **Trade-off đo được:**
 
 - Bỏ process telemetry + đổi namespace: V1 (100) -> V4 (71).
 - Thêm SYSTEM + tên trung tính: V6 (50), false negative ở strict.
-- Tăng ngưỡng 40 -> 60: recall 1.000 -> 0.889 (M6 rơi).
-- Hạ ngưỡng 40 -> 35: FPR 0.000 -> 0.333 (B4 35 và B6 39 thành FP).
-- Perturbation: đổi tên trung tính làm strict recall 0.778 nhưng triage recall
-  1.000; đổi principal của benign làm triage FPR 0.667 nhưng strict FPR 0.000.
+- Tăng ngưỡng 40 -> 60: recall 1.000 -> 0.958 (M6 rơi).
+- Hạ ngưỡng 40 -> 35: FPR 0.000 -> 0.250 (B4/B14/B15 35 và B6 39 thành FP).
+- Perturbation: đổi tên trung tính làm strict recall 0.917 nhưng triage recall
+  1.000; đổi principal của benign làm triage FPR 0.8125 nhưng strict FPR 0.000.
 
 Bảng chi tiết: `reports/per_scenario.csv`, `reports/threshold_sensitivity.csv`,
 `reports/robustness.csv`, `docs/04-evaluation.md`.
 
 **Đối chứng benign:** B1 (built-in thật), B2 (LogFile), B3 (NTEventLog audit),
-B4 (CommandLine backup), B5 (SMTP), B6 (custom namespace). B2/B4/B6 là hard
-negative vì khớp nhiều rule nhưng vẫn dưới ngưỡng.
+B4 (CommandLine backup), B5 (SMTP), B6 (custom namespace), B7-B16 (inventory,
+patch, process audit, GPO, AV audit, backup, helpdesk, ops). B2/B4/B6/B14/B15 là
+hard negative vì khớp nhiều rule nhưng vẫn dưới ngưỡng.
 
 ---
 
@@ -127,7 +130,7 @@ python3 -m detector.cli scan --scenario reports/vm-live/reboot --source events
 **Điểm mạnh:** mỗi quyết định đều truy vết được; allow-list không che evidence
 mạnh (M8); parser 5861 hoạt động với message thật; có ablation/perturbation.
 
-**Điểm yếu đã nêu:** rule weight chủ quan; dataset vẫn nhỏ (15); R14 phụ thuộc
+**Điểm yếu đã nêu:** rule weight chủ quan; dataset vẫn nhỏ (40); R14 phụ thuộc
 Sysmon; không đọc trực tiếp `OBJECTS.DATA`; M6 cho thấy giới hạn của static-only;
 M7 chỉ mô phỏng MOF.
 
@@ -141,12 +144,12 @@ cô lập; phân tích giới hạn, threat model, khả năng tổng quát, r�
 | Yêu cầu | Minh chứng |
 |---|---|
 | Precision/Recall/F1/FPR | `reports/metrics.json`, `reports/confusion_matrix.csv` |
-| Kết quả | strict: P=1.000 R=0.889 F1=0.941 FPR=0.000; triage: 1.000/1.000/1.000/0.000 |
-| Uncertainty | bootstrap 95% CI trong `reports/validation.json` |
+| Kết quả | strict: P=1.000 R=0.958 F1=0.979 FPR=0.000; triage: 1.000/1.000/1.000/0.000 |
+| Uncertainty | bootstrap 95% CI trong `reports/validation.json` (strict recall 0.857-1.000) |
 | Rule ablation | `reports/rule_ablation.csv` |
 | Perturbation | `reports/robustness.csv` (6 family, không dùng tune) |
 | External validation | VM thật + host thật + PoC render: TP=7 FP=0 TN=1 FN=0 |
-| Latency | ~1s evaluate 15 scenario + validation (`docs/03-detection-design.md`) |
+| Latency | ~2s evaluate 40 scenario + validation (`docs/03-detection-design.md`) |
 | Hướng dẫn tái lập | `docs/05-reproduction.md`, `scripts/run_all.sh`, `scripts/run_live.sh` |
 | Test tái chạy | `reports/test-results.txt` (56 passed) |
 | Chống report drift | `tests/test_reproducibility.py`, `.gitattributes`, `scripts/update_checksums.py --check` |
@@ -162,7 +165,7 @@ cô lập; phân tích giới hạn, threat model, khả năng tổng quát, r�
 | Bước | Kết quả | File |
 |---|---|---|
 | `pytest` | 56 passed | `reports/test-results.txt` |
-| Evaluate | 15 scenario | `reports/evaluation-report.md` |
+| Evaluate | 40 scenario | `reports/evaluation-report.md` |
 | Validation | bootstrap + ablation + perturbation + external | `reports/validation.json` |
 | Live repository | 1 sub, benign | `reports/live-scan.txt` |
 | Live event log | ~1.2k events | `data/live/wmi_activity.jsonl` |
@@ -180,8 +183,8 @@ cô lập; phân tích giới hạn, threat model, khả năng tổng quát, r�
 | Hạng mục | Điểm tối đa | Tự đánh giá | Lý do |
 |---|---:|---:|---|
 | A | 3.0 | 3.0 | Hiểu cơ chế; PoC chạy thật trong VM; persistence qua reboot có bằng chứng; còn thiếu video |
-| B | 2.0 | 2.0 | 9 biến thể + 6 benign, đo trade-off, threshold, perturbation |
-| C | 4.0 | 3.8 | 14 rule, 6 lớp, giải thích được, ablation/perturbation, kiểm chứng dữ liệu thật; dataset còn nhỏ và weight chủ quan |
+| B | 2.0 | 2.0 | 24 biến thể + 16 benign, đo trade-off, threshold, perturbation |
+| C | 4.0 | 3.8 | 14 rule, 6 lớp, giải thích được, ablation/perturbation, kiểm chứng dữ liệu thật; dataset 40 vẫn là synthetic và weight chủ quan |
 | D | 1.0 | 1.0 | Metric đầy đủ + CI, tái lập có test/CI, an toàn, phân tích giới hạn |
 | **Tổng** | **10.0** | **9.8** | |
 

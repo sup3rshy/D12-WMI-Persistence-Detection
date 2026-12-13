@@ -12,7 +12,7 @@ Dự án gồm 4 phần chạy được độc lập:
 
 1. **PoC vô hại** tạo permanent WMI subscription trong VM, dùng `CommandLineEventConsumer` / `ActiveScriptEventConsumer` để ghi một marker text.
 2. **Detector nhiều lớp** đọc WMI repository, event log `Microsoft-Windows-WMI-Activity/Operational` và process telemetry; liên kết filter-consumer và giải thích từng điểm rủi ro.
-3. **Dataset có nhãn** gồm 6 mẫu benign và 9 biến thể malicious (V1-V9), sinh từ đúng schema của collector.
+3. **Dataset có nhãn** gồm 16 mẫu benign và 24 biến thể malicious (V1-V24), sinh từ đúng schema của collector.
 4. **Đánh giá định lượng** với Precision / Recall / F1 / FPR, bootstrap confidence interval, rule ablation, perturbation suite, external validation và hướng dẫn tái lập.
 
 ---
@@ -21,11 +21,11 @@ Dự án gồm 4 phần chạy được độc lập:
 
 | Operating point | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Strict (score >= 60) | 8 | 0 | 6 | 1 | 1.000 | 0.889 | 0.941 | 0.000 |
-| Triage (score >= 40) | 9 | 0 | 6 | 0 | 1.000 | 1.000 | 1.000 | 0.000 |
+| Strict (score >= 60) | 23 | 0 | 16 | 1 | 1.000 | 0.958 | 0.979 | 0.000 |
+| Triage (score >= 40) | 24 | 0 | 16 | 0 | 1.000 | 1.000 | 1.000 | 0.000 |
 
-- Dataset có **15 scenario**: 6 benign (B1-B6) và 9 malicious (M1-M9/V1-V9). B4-B6 là hard negative thực tế (backup `robocopy`, SMTP disk alert, operations probe trong namespace riêng); B6 đạt 39 điểm, chỉ dưới ngưỡng triage 1 điểm, nên ngưỡng 40 là lựa chọn có bằng chứng thay vì cảm tính.
-- Biến thể V6 "low-noise" (SYSTEM, tên trung tính, không process telemetry) đạt 50 điểm: **false negative ở strict**, được đẩy sang triage; ở ngưỡng 40 detector bắt đủ 9/9. V7-V9 bổ sung MOF + tên GUID, allow-list clone và registry WQL.
+- Dataset có **40 scenario**: 16 benign (B1-B16) và 24 malicious (M1-M24/V1-V24). Ngoài B4-B6, các benign control mới bao phủ inventory, patch compliance, process audit, SMTP, GPO, backup, helpdesk và operations; B6 (39), B4/B14/B15 (35) là hard negative sát ngưỡng, nên ngưỡng 40 là lựa chọn có bằng chứng thay vì cảm tính.
+- Biến thể V6 "low-noise" (SYSTEM, tên trung tính, không process telemetry) đạt 50 điểm: **false negative ở strict**, được đẩy sang triage; ở ngưỡng 40 detector bắt đủ 24/24. V7-V24 bổ sung MOF, allow-list clone, registry WQL và 15 family trigger/consumer mới.
 - Trên máy thật, detector đọc **1 permanent subscription hợp lệ** của Windows (`SCM Event Log Filter`) và **không** báo động (allow-list khớp chính xác tên, namespace, class, query, CreatorSID).
 - 5/5 cấu hình PoC (V1-V5) khi chuyển thành repository/5861 đều bị detector chấm `MALICIOUS` (70-100 điểm), xác nhận PoC và detector khớp nhau về mặt dữ liệu.
 - **Đã chạy PoC thật trong VM**: Windows 10 22H2 (VirtualBox 7.0.26, snapshot `clean-baseline`), V1 tạo filter/consumer/binding, marker `NT230-D12-MARKER` xuất hiện sau ~23 giây; detector chấm dữ liệu thật `MALICIOUS 60/100`; sau đó PoC xóa 4 object và VM được rollback snapshot. Bằng chứng: [`reports/vm-live/`](reports/vm-live/).
@@ -103,7 +103,7 @@ D12-WMI-Persistence-Detection/
 │   ├── baseline_allowlist.json
 │   └── cli.py                # giao diện dòng lệnh
 ├── simulator/
-│   ├── scenario_catalog.py   # 15 scenario có nhãn (6 benign, 9 malicious)
+│   ├── scenario_catalog.py   # 40 scenario có nhãn (16 benign, 24 malicious)
 │   └── generate_dataset.py   # sinh data/scenarios + manifest + ground truth
 ├── evaluation/
 │   ├── metrics.py            # confusion matrix, P/R/F1/FPR
@@ -151,7 +151,7 @@ có thể giải thích vì sao bị chấm điểm mà không cần mô hình h
 
 | Nhóm | Scenario | Mô tả ngắn |
 |---|---|---|
-| Benign | B1 | `SCM Event Log Filter` thật của Windows (export từ host) |
+| Benign | B1 | `SCM Event Log Filter` thật của Windows (bản chuẩn hóa từ export host; raw ở `data/live/`) |
 | Benign | B2 | IT monitoring dùng `LogFileEventConsumer`, hard negative |
 | Benign | B3 | Audit service state dùng `NTEventLogEventConsumer` |
 | Benign | B4 | Backup `robocopy` hợp lệ dùng `CommandLineEventConsumer`, hard negative |
@@ -166,6 +166,8 @@ có thể giải thích vì sao bị chấm điểm mà không cần mô hình h
 | Malicious | M7 / V7 | MOF-style: tên GUID, process WQL, inline VBScript dropper |
 | Malicious | M8 / V8 | allow-list clone: tên built-in nhưng khác class/query/payload |
 | Malicious | M9 / V9 | registry key-change WQL, command-line marker write |
+| Benign | B7-B16 | 10 benign control mới: inventory, patch, process audit, SMTP, GPO, disk, AV audit, backup, helpdesk, ops |
+| Malicious | M10-M24 | 15 biến thể mới: rundll32, mshta, service WQL, process deletion/trace, custom namespace, bitsadmin, JScript, allowlist clone, wscript, reg add, msiexec, schtasks, ActiveScript |
 
 Nguồn, schema và giới hạn: [`docs/07-dataset-card.md`](docs/07-dataset-card.md).
 
@@ -176,7 +178,7 @@ Nguồn, schema và giới hạn: [`docs/07-dataset-card.md`](docs/07-dataset-ca
 | Hạng mục | Điểm | Minh chứng trong repo |
 |---|---:|---|
 | A. Hiểu cơ chế và thiết kế PoC | 3.0 | `docs/02-mechanism.md`, `poc/Invoke-WmiSubscription.ps1`, dry-run V1-V5 trong `reports/poc-dryrun/`, lần chạy thật trong `reports/vm-live/`, **persistence qua reboot** trong `reports/vm-live/reboot/` |
-| B. Thực nghiệm biến thể/evasion có kiểm soát | 2.0 | 9 biến thể V1-V9 + 6 benign, bảng scenario trong `data/ground_truth.csv`, so sánh điểm trong `reports/per_scenario.csv`, threshold sweep |
+| B. Thực nghiệm biến thể/evasion có kiểm soát | 2.0 | 24 biến thể V1-V24 + 16 benign, bảng scenario trong `data/ground_truth.csv`, so sánh điểm trong `reports/per_scenario.csv`, threshold sweep |
 | C. Detector và kỹ thuật phát hiện | 4.0 | `detector/` với 14 rule, 6 lớp tín hiệu, 5861 parser, allow-list chặt, CLI; `reports/rule_ablation.csv` định lượng đóng góp từng rule |
 | D. Đánh giá, tái lập và an toàn | 1.0 | `reports/metrics.json`, bootstrap CI, `reports/robustness.csv`, `reports/validation.json`, `reports/vm-live/`, `docs/05-reproduction.md`, `docs/06-safety.md`, 56 test, CI, checksum/reproducibility guard |
 
@@ -199,9 +201,9 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 
 ## Giới hạn đã biết
 
-- Dataset vẫn nhỏ (15 scenario) và do nhóm thiết kế; rule weight được chọn thủ công nên có nguy cơ overfit. Kết quả 1.000 ở ngưỡng triage **không** đại diện cho môi trường thật. Bootstrap 95% CI cho strict recall là 0.625-1.000, cho thấy độ bất định cao với N=15.
-- Chưa có temporal drift, chưa có nhiều phiên bản Windows/Server, và M7 chỉ **mô phỏng** MOF deployment; nhóm chưa chạy `mofcomp` thật.
-- Perturbation suite cho thấy khi đổi principal của một benign subscription (SYSTEM -> user), một số mẫu rơi vào hàng đợi *suspicious* (triage FPR 0.667); strict FPR vẫn 0. Đây là lý do "suspicious" phải là hàng đợi review, không phải auto-block.
+- Dataset vẫn nhỏ (40 scenario) và do nhóm thiết kế; rule weight được chọn thủ công nên có nguy cơ overfit. Kết quả 1.000 ở ngưỡng triage **không** đại diện cho môi trường thật. Bootstrap 95% CI cho strict recall là 0.857-1.000, cho thấy độ bất định vẫn còn với N=40.
+- Chưa có temporal drift, chưa có nhiều phiên bản Windows/Server, và M7 chỉ **mô phỏng** MOF deployment; nhóm chưa chạy `mofcomp` thật. Dataset mở rộng vẫn là dữ liệu tổng hợp, không phải mẫu malware thật.
+- Perturbation suite cho thấy khi đổi principal của benign subscription (SYSTEM -> user), một số mẫu rơi vào hàng đợi *suspicious* (triage FPR 0.8125); strict FPR vẫn 0. Đây là lý do "suspicious" phải là hàng đợi review, không phải auto-block.
 - Detector chỉ đọc được namespace được truyền vào collector. Mặc định `root\subscription`; cần thêm namespace tùy chỉnh khi hunt.
 - Nếu WMI-Activity Operational log bị tắt hoặc bị xóa, lớp 5 mất tín hiệu; detector vẫn chạy bằng repository nhưng giảm khả năng xác nhận.
 - Allow-list khớp chính xác cả namespace; attacker copy nguyên tên + query + namespace của built-in sẽ không bị allow-list che nếu có evidence mạnh, nhưng đây vẫn là bề mặt bypass cần review định kỳ.

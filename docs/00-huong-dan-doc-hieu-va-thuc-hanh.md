@@ -117,7 +117,7 @@ reports/poc-to-detector/<POC_V*>/       ->  detector.cli scan --dataset ...
 | 3 | [`detector/rules.py`](../detector/rules.py#L96) | 14 rule, mỗi rule một hàm | Hiểu vì sao alert |
 | 3 | [`detector/scoring.py`](../detector/scoring.py#L55) | Allow-list, cộng điểm, verdict | Hiểu quyết định |
 | 3 | [`detector/cli.py`](../detector/cli.py#L100) | CLI `scan` | Chạy thử |
-| 4 | [`simulator/scenario_catalog.py`](../simulator/scenario_catalog.py#L171) | 15 scenario có nhãn | Muốn thêm dữ liệu |
+| 4 | [`simulator/scenario_catalog.py`](../simulator/scenario_catalog.py#L265) | 40 scenario có nhãn | Muốn thêm dữ liệu |
 | 4 | [`simulator/generate_dataset.py`](../simulator/generate_dataset.py) | Sinh dataset deterministic | Muốn tái sinh |
 | 4 | [`evaluation/evaluate.py`](../evaluation/evaluate.py#L206) | Sinh metrics/CSV/report | Muốn hiểu đánh giá |
 | 4 | [`evaluation/validation.py`](../evaluation/validation.py#L56) | Bootstrap, ablation, perturbation, external | Muốn hiểu độ tin cậy |
@@ -210,9 +210,9 @@ thô là 110. (Gợi ý: `min(100, sum)`.)
 
 Trả lời:
 
-1. Vì sao strict recall = 0.889 nhưng triage recall = 1.000?
+1. Vì sao strict recall = 0.958 nhưng triage recall = 1.000?
 2. Vì sao hạ ngưỡng xuống 35 lại tăng FPR?
-3. Bootstrap CI nói gì về độ tin cậy với N=15?
+3. Bootstrap CI nói gì về độ tin cậy với N=40?
 4. Ablation cho thấy rule nào thực sự "carry" M6?
 5. Perturbation khác external validation ở chỗ nào?
 
@@ -249,11 +249,11 @@ Kỳ vọng (số liệu có thể thay đổi nếu bạn sửa dataset):
 
 ```text
 [1/5] generating labelled dataset
-generated 15 scenarios in data/scenarios
-benign=6 malicious=9
+generated 40 scenarios in data/scenarios
+benign=16 malicious=24
 ...
-strict: TP=8 FP=0 TN=6 FN=1 precision=1.000 recall=0.889 f1=0.941 fpr=0.000
-triage: TP=9 FP=0 TN=6 FN=0 precision=1.000 recall=1.000 f1=1.000 fpr=0.000
+strict: TP=23 FP=0 TN=16 FN=1 precision=1.000 recall=0.958 f1=0.979 fpr=0.000
+triage: TP=24 FP=0 TN=16 FN=0 precision=1.000 recall=1.000 f1=1.000 fpr=0.000
 56 passed
 ```
 
@@ -380,8 +380,8 @@ python3 -m detector.cli scan --dataset data/scenarios --malicious-threshold 60
 
 Ghi lại `summary` và mở [`reports/threshold_sensitivity.csv`](../reports/threshold_sensitivity.csv).
 
-Kỳ vọng tại 35: B4 (35) và B6 (39) thành malicious → 2 FP, summary 13/15.
-Tại 60: M6 (50) là FN → 14/15.
+Kỳ vọng tại 35: B4/B14/B15 (35) và B6 (39) thành malicious → 4 FP, summary 36/40.
+Tại 60: M6 (50) là FN → 39/40.
 
 **Tự tính:** với ngưỡng 35, precision và FPR bằng bao nhiêu? Đối chiếu CSV
 (TP=9, FP=2, TN=4, FN=0).
@@ -396,27 +396,27 @@ cp -a . /tmp/d12-lab
 cd /tmp/d12-lab
 ```
 
-Mở [`simulator/scenario_catalog.py`](../simulator/scenario_catalog.py#L883), thêm
-khối sau ngay trước `return scenarios`:
+Mở [`simulator/scenario_catalog.py`](../simulator/scenario_catalog.py#L974), thêm
+khối sau ngay trước `return scenarios` (sau khối `scenarios.extend(...)`):
 
 ```python
-    # ------------------------------------------------------------------ B7
+    # ------------------------------------------------------------------ B17 (lab-only)
     b7_filter = _filter(
-        "Endpoint Inventory",
+        "Lab Endpoint Inventory",
         "SELECT * FROM __InstanceModificationEvent WITHIN 300 "
         "WHERE TargetInstance ISA 'Win32_ComputerSystem'",
     )
     b7_consumer = _consumer(
-        "Endpoint Inventory Log",
+        "Lab Endpoint Inventory Log",
         "LogFileEventConsumer",
         {"LogFilePath": r"C:\ProgramData\Inventory\computer.log"},
     )
     scenarios.append(
         {
-            "scenario_id": "B7_endpoint_inventory",
+            "scenario_id": "B17_lab_inventory",
             "label": 0,
             "category": "benign",
-            "variant": "B7",
+            "variant": "B17",
             "description": "Approved inventory: LogFileEventConsumer records computer-system changes.",
             "repository": _repo(
                 [b7_filter],
@@ -445,17 +445,18 @@ Sinh lại và quét:
 
 ```bash
 python3 -m simulator.generate_dataset --out data/scenarios
-python3 -m detector.cli scan --scenario data/scenarios/B7_endpoint_inventory
+python3 -m detector.cli scan --scenario data/scenarios/B17_lab_inventory
 ```
 
 Kỳ vọng: `BENIGN`, score 33 (R01 8 + R05 10 + R07 15), vì `Win32_ComputerSystem`
 là sensitive target.
 
-**Vì sao `pytest` có thể fail?** Vì đây là repo có guard chống drift:
-`test_cli_dataset_report` đang kỳ vọng 15 scenario, checksum đang cover 15. Đó là
-hành vi đúng. Nếu muốn biến B7 thành scenario chính thức, phải cập nhật:
-`tests/test_cli.py`, checksum, `reports/`, và chạy lại `evaluation.evaluate`.
-Bài học: **dataset và test là một hợp đồng**, không phải file rời.
+**Vì sao `pytest` có thể fail?** Vì đây là repo có guard chống drift: checksum
+chưa cover B17, manifest/README chưa được regenerate, và test reproducibility sẽ
+phát hiện artifact lệch. Đó là hành vi đúng. Nếu muốn biến B17 thành scenario
+chính thức, phải chạy `simulator.generate_dataset`, `scripts/update_checksums.py`,
+`evaluation.evaluate` và cập nhật README/docs. Bài học: **dataset và test là một
+hợp đồng**, không phải file rời.
 
 Dọn bản copy:
 
@@ -690,7 +691,7 @@ Giải thích:
 | 6 | filter name/namespace, consumer name/class/namespace, query, event namespace, CreatorSID; bị vô hiệu nếu có evidence weight >= 20 |
 | 7 | `User` là account kích hoạt consumer; `CreatorSID` là chủ sở hữu object; tách để R09 không báo sai SYSTEM |
 | 8 | Cần process telemetry (Sysmon/EDR) có `ParentImage = WmiPrvSE.exe`; VM run không bật Sysmon nên R14 vắng |
-| 9 | Precision = TP/(TP+FP); FPR = FP/(FP+TN); ngưỡng 35 cho TP=9, FP=2, TN=4 → FPR=0.333 |
+| 9 | Precision = TP/(TP+FP); FPR = FP/(FP+TN); ngưỡng 35 cho TP=24, FP=4, TN=12 → FPR=0.250 |
 | 10 | Rule dựa tên/path/principal dễ bị né; strict recall giảm khi đổi tên, triage vẫn bắt; đổi principal benign làm tăng triage FPR |
 
 ---
@@ -707,7 +708,7 @@ Giải thích:
 
 ### B - Biến thể/evasion
 
-- [ ] Kể được V1-V9 thay đổi gì và score tương ứng.
+- [ ] Kể được V1-V24 thay đổi gì và score tương ứng.
 - [ ] Giải thích V6 vì sao 50 điểm.
 - [ ] Giải thích B4/B6 hard negative và trade-off ngưỡng 35/40/60.
 - [ ] Mở `reports/robustness.csv` và nói được family nào làm strict recall giảm.
@@ -726,7 +727,7 @@ Giải thích:
 - [ ] Chạy `./scripts/run_all.sh`, `pytest`, `update_checksums.py --check`.
 - [ ] Chứng minh `git status` sạch sau khi chạy lại.
 - [ ] Mở `docs/06-safety.md`, nói VM guard/cleanup/rollback.
-- [ ] Nêu giới hạn: N=15, CI rộng, một phiên bản Windows, M7 mô phỏng MOF.
+- [ ] Nêu giới hạn: N=40, CI rộng, một phiên bản Windows, M7 mô phỏng MOF.
 
 ---
 

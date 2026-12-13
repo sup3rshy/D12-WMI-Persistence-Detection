@@ -1,0 +1,19 @@
+{
+  "scenario_id": "M23_timer_schtasks",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V23",
+  "description": "V23 command variation: cmd creates a scheduled task from a timer payload.",
+  "tags": [
+    "V23",
+    "timer",
+    "schtasks",
+    "cmd"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

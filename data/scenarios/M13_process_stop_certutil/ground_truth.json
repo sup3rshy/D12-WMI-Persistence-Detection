@@ -1,0 +1,19 @@
+{
+  "scenario_id": "M13_process_stop_certutil",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V13",
+  "description": "V13 trigger variation: process deletion launches certutil with a TEST-NET-2 URL.",
+  "tags": [
+    "V13",
+    "process-deletion",
+    "certutil",
+    "network"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

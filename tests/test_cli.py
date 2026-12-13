@@ -11,7 +11,7 @@ from simulator.generate_dataset import generate
 
 def test_cli_dataset_report(tmp_path: Path) -> None:
     dataset = tmp_path / "scenarios"
-    generate(dataset)
+    rows = generate(dataset)
     json_out = tmp_path / "alerts.json"
     csv_out = tmp_path / "per_scenario.csv"
 
@@ -28,10 +28,11 @@ def test_cli_dataset_report(tmp_path: Path) -> None:
     )
     assert code == 0
     payload = json.loads(json_out.read_text(encoding="utf-8"))
-    assert payload["summary"]["scenarios"] == 15
-    assert payload["summary"]["malicious"] == 8
-    assert payload["summary"]["suspicious"] == 1
-    assert payload["summary"]["benign"] == 6
+    labels = [row["label"] for row in rows]
+    assert payload["summary"]["scenarios"] == len(rows)
+    assert payload["summary"]["benign"] == labels.count(0)
+    assert payload["summary"]["malicious"] + payload["summary"]["suspicious"] == labels.count(1)
+    assert payload["summary"]["malicious"] >= 1
     assert csv_out.exists()
 
 

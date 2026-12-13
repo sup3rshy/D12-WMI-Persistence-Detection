@@ -1,8 +1,8 @@
 # 07 - Dataset card
 
 **Tên:** NT230 D12 WMI Event Subscription dataset
-**Phiên bản:** 1.2
-**Ngày:** 2026-11-18
+**Phiên bản:** 1.3
+**Ngày:** 2026-12-13
 **Người tạo:** nhóm đồ án NT230 (DEV Track D12)
 **Loại:** telemetry mô phỏng + baseline thật + 2 lần chạy PoC thật trong VM (lần đầu + reboot)
 **License:** dùng cho học phần NT230; không chứa malware thật
@@ -15,14 +15,17 @@
 |---|---|
 | Host phân tích Windows 11 (Acer Nitro) | B1: export read-only `SCM Event Log Filter` + 5861 thật |
 | VM Windows 10 22H2 (VirtualBox, snapshot) | Held-out validation: PoC V1 thật + persistence qua reboot, không dùng để tune rule |
-| `simulator/scenario_catalog.py` | B2-B6, M1-M9: dựng theo đúng schema của collector |
+| `simulator/scenario_catalog.py` | B1-B6, M1-M9: dựng theo đúng schema của collector |
+| `simulator/expanded_scenarios.py` | B7-B16, M10-M24: mở rộng family/trigger/consumer |
 | `simulator/generate_dataset.py` | Sinh file deterministic, không random |
 
-B1 không phải dữ liệu mô phỏng: nó được tạo bằng
-`collector/Collect-WmiSubscriptions.ps1` và `Collect-WmiActivityLog.ps1` trên host
-thật, sau đó đưa vào catalog. Điều này đảm bảo parser được kiểm tra với format thật.
+B1 là **bản chuẩn hóa** của object SCM thật: tên/query/class/CreatorSID lấy từ
+export read-only trên host Windows 11 (`data/live/`), sau đó generator render lại
+với host lab, timestamp cố định và property rút gọn để deterministic. Bản raw
+thật nằm ở `data/live/repository.json` và `data/live/wmi_activity.jsonl`; không
+nên nói B1 là file copy byte-for-byte từ host.
 
-Ngoài bộ 15 scenario, nhóm còn các mẫu **held-out** lấy từ PoC chạy thật trong VM:
+Ngoài bộ 40 scenario, nhóm còn các mẫu **held-out** lấy từ PoC chạy thật trong VM:
 `reports/vm-live/out/` (lần chạy đầu) và `reports/vm-live/reboot/` (sau reboot).
 Các mẫu này không nằm trong `data/scenarios`, không được dùng để chọn
 rule/weight, và chỉ dùng để kiểm chứng detector có hoạt động trên telemetry thật
@@ -42,9 +45,27 @@ Các scenario còn lại được thiết kế để bao phủ biến thể:
 | V7 | Tên GUID, process WQL, VBScript dropper | MOF-style/random name |
 | V8 | Tên built-in + class/query/payload khác | Allow-list bypass |
 | V9 | Registry key-change WQL + command-line marker | Registry trigger |
+| V10 | Timer + rundll32 với DLL trong `C:\Users\Public` | Payload LOLBin |
+| V11 | Process WQL + mshta + URL TEST-NET-2 | Network/mshta |
+| V12 | Service modification WQL + ActiveScript | Trigger/consumer mới |
+| V13 | Process deletion WQL + certutil | Trigger/network |
+| V14 | `Win32_ProcessStartTrace` + encoded PowerShell | Extrinsic trace |
+| V15 | Custom namespace + masquerade + copy payload | Namespace/name |
+| V16 | Timer + bitsadmin | Transfer |
+| V17 | Custom namespace + JScript network primitive | Script/network |
+| V18 | Built-in names + encoded PowerShell | Allow-list bypass |
+| V19 | Timer + wscript | Script host |
+| V20 | Process WQL + reg add Run key | Registry write |
+| V21 | Timer + msiexec URL | Installer |
+| V22 | Process WQL + rundll32 | Payload |
+| V23 | Timer + schtasks qua cmd | Task creation |
+| V24 | Process WQL + ActiveScript WScript.Shell | Inline script |
 
 Các benign control cũng được mở rộng: B4 backup `robocopy`, B5 SMTP disk alert,
-B6 operations probe trong namespace riêng (39 điểm, sát ngưỡng triage).
+B6 operations probe trong namespace riêng (39 điểm), B7-B16 thêm inventory,
+patch compliance, process audit, GPO, disk, AV service audit, backup, helpdesk
+và operations. Đây là các hard negative để đo false positive, không phải mẫu
+thu thập từ SCCM/AV thật.
 
 ---
 
@@ -82,16 +103,16 @@ data/
 
 | Chỉ số | Giá trị |
 |---|---|
-| Tổng scenario | 15 |
-| Benign | 6 (B1-B6) |
-| Malicious | 9 (M1-M9) |
-| Số variant malicious | 9 (V1-V9) |
+| Tổng scenario | 40 |
+| Benign | 16 (B1-B16) |
+| Malicious | 24 (M1-M24) |
+| Số variant malicious | 24 (V1-V24) |
 | Consumer class | CommandLine, ActiveScript, LogFile, NTEventLog, SMTP |
-| Namespace | `root\subscription`, `root\NT230Lab`, `root\OpsMonitoring` |
-| Có process telemetry | 2/15 (M1, M3) |
-| Có 5861 | 15/15 |
-| Kích thước `data/scenarios` | ~45 KB (45,966 bytes) |
-| Toàn bộ `data/` (kèm live export) | ~750 KiB |
+| Namespace | `root\subscription`, `root\NT230Lab`, `root\OpsMonitoring`, `root\Inventory`, `root\HiddenOps` |
+| Có process telemetry | 4/40 (M1, M3, M10, M13) |
+| Có 5861 | 40/40 |
+| Kích thước `data/scenarios` | ~116 KB (115,985 bytes) |
+| Toàn bộ `data/` (kèm live export) | ~790 KiB |
 | Mẫu held-out ngoài bộ chính | 2 (PoC V1 chạy thật + reboot) |
 
 Phân bố này vẫn nhỏ nhưng đã có đủ benign control và biến thể để đo trade-off.
@@ -177,14 +198,14 @@ chỉ cover telemetry của dataset + live snapshot và được kiểm tra bở
 
 ## 7. Giới hạn
 
-1. **Quy mô nhỏ:** 15 scenario vẫn không đủ để kết luận thống kê; bootstrap 95% CI
-   cho strict recall là 0.625-1.000.
+1. **Quy mô nhỏ:** 40 scenario vẫn không đủ để kết luận thống kê; bootstrap 95% CI
+   cho strict recall là 0.857-1.000.
 2. **Thiếu đa dạng môi trường:** 1 phiên bản Windows, 1 cấu hình.
 3. **Nhãn do nhóm tạo:** không có chuyên gia độc lập, không có inter-rater agreement.
 4. **Không có temporal split:** tất cả dùng để evaluate, không có train/test riêng.
 5. **Mô phỏng:** hành vi thật của attacker có thể khác (random name, MOF, xóa dấu vết).
-6. **Negative đã đa dạng hơn nhưng vẫn hạn chế:** 6 benign, chưa có subscription
-   thật của SCCM/AV/monitoring agent; B4-B6 do nhóm thiết kế.
+6. **Negative đã đa dạng hơn nhưng vẫn hạn chế:** 16 benign, nhưng B2-B16 vẫn do
+   nhóm thiết kế, chưa có subscription thật của SCCM/AV/monitoring agent.
 7. **5861 format:** phụ thuộc phiên bản Windows; cần test thêm trên Windows Server.
 
 ---
@@ -194,6 +215,8 @@ chỉ cover telemetry của dataset + live snapshot và được kiểm tra bở
 - Thêm benign từ SCCM, monitoring agent, backup agent thật.
 - Chạy `mofcomp` thật thay vì mô phỏng M7; thêm namespace ngẫu nhiên và
   `SMTPEventConsumer` bị lạm dụng.
+- Sinh thêm biến thể bằng parameter sweep (tên/path/SID/timer) và giữ một tập
+  held-out riêng để đo generalization thay vì tune weight.
 - Thu thập trên Windows 10/11/Server 2019/2022.
 - Thêm temporal split và drift analysis.
 - Ký số/checksum cho từng file và publish kèm data card.

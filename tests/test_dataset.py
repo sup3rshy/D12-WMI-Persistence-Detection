@@ -28,17 +28,23 @@ def test_every_malicious_scenario_has_activation_evidence() -> None:
 
 
 def test_variant_coverage() -> None:
-    scenarios = [item for item in _catalog() if item["label"] == 1]
-    classes = {item["repository"]["consumers"][0]["class"] for item in scenarios}
+    all_scenarios = _catalog()
+    scenarios = [item for item in all_scenarios if item["label"] == 1]
+    classes = {item["repository"]["consumers"][0]["class"] for item in all_scenarios}
     namespaces = {
         item["repository"]["filters"][0]["namespace"] for item in scenarios
     }
     queries = " ".join(item["repository"]["filters"][0]["query"] for item in scenarios)
     assert "CommandLineEventConsumer" in classes
     assert "ActiveScriptEventConsumer" in classes
+    assert "LogFileEventConsumer" in classes
+    assert "NTEventLogEventConsumer" in classes
+    assert "SMTPEventConsumer" in classes
     assert any(ns != "root\\subscription" for ns in namespaces)
     assert "__TimerEvent" in queries
     assert "__InstanceCreationEvent" in queries
+    assert "__InstanceDeletionEvent" in queries
+    assert "Win32_ProcessStartTrace" in queries
 
 
 def test_payloads_are_inert_text_only() -> None:

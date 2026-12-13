@@ -1,0 +1,19 @@
+{
+  "scenario_id": "M15_custom_namespace_timer",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V15",
+  "description": "V15 namespace/name variation: custom namespace, masqueraded name and a copy payload.",
+  "tags": [
+    "V15",
+    "custom-namespace",
+    "masquerade",
+    "timer"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

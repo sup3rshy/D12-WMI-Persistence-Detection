@@ -1,0 +1,18 @@
+{
+  "scenario_id": "M12_service_activescript",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V12",
+  "description": "V12 trigger variation: service modification fires an inline VBScript writer.",
+  "tags": [
+    "V12",
+    "service-wql",
+    "activescript"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

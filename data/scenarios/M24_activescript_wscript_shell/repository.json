@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-17T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Script Action",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceCreationEvent WITHIN 5 WHERE TargetInstance ISA 'Win32_Process' AND TargetInstance.Name = 'notepad.exe'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Script Action Consumer",
+      "namespace": "root\\subscription",
+      "class": "ActiveScriptEventConsumer",
+      "properties": {
+        "ScriptingEngine": "VBScript",
+        "ScriptText": "Set sh = CreateObject(\"WScript.Shell\")\r\nsh.Run \"cmd.exe /c echo NT230-D12-MARKER > \"\"C:\\Users\\Public\\nt230_d12_marker.txt\"\"\", 0, False\r\n"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Script Action",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Script Action Consumer",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

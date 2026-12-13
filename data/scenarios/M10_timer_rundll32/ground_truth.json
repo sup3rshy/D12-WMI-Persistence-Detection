@@ -1,0 +1,18 @@
+{
+  "scenario_id": "M10_timer_rundll32",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V10",
+  "description": "V10 payload variation: timer triggers rundll32 with a user-writable DLL path.",
+  "tags": [
+    "V10",
+    "timer",
+    "rundll32"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

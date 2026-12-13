@@ -1,0 +1,18 @@
+{
+  "scenario_id": "M24_activescript_wscript_shell",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V24",
+  "description": "V24 ActiveScript variation: WScript.Shell launches a marker command invisibly.",
+  "tags": [
+    "V24",
+    "process-wql",
+    "activescript"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

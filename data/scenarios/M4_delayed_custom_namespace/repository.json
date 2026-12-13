@@ -7,9 +7,7 @@
     "vm": true
   },
   "scope": [
-    "root\\subscription",
-    "root\\NT230Lab",
-    "root\\OpsMonitoring"
+    "root\\NT230Lab"
   ],
   "filters": [
     {

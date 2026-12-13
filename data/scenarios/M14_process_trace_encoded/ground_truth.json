@@ -1,0 +1,18 @@
+{
+  "scenario_id": "M14_process_trace_encoded",
+  "label": 1,
+  "category": "malicious",
+  "variant": "V14",
+  "description": "V14 trigger variation: Win32_ProcessStartTrace plus encoded PowerShell.",
+  "tags": [
+    "V14",
+    "process-trace",
+    "encoded"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

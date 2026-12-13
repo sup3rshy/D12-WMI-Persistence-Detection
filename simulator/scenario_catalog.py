@@ -151,6 +151,21 @@ def _binding(
     }
 
 
+def _scope_for(
+    filters: list[dict[str, Any]],
+    consumers: list[dict[str, Any]],
+    bindings: list[dict[str, Any]],
+) -> list[str]:
+    """Derive the repository scope from the objects actually present."""
+    scopes: set[str] = set()
+    for item in filters + consumers:
+        scopes.add(str(item.get("namespace") or "root\\subscription"))
+    for item in bindings:
+        scopes.add(str(item.get("filter_namespace") or "root\\subscription"))
+        scopes.add(str(item.get("consumer_namespace") or "root\\subscription"))
+    return sorted(scopes)
+
+
 def _repo(
     filters: list[dict[str, Any]],
     consumers: list[dict[str, Any]],
@@ -161,10 +176,89 @@ def _repo(
         "schema_version": "1.0",
         "collected_at": collected_at,
         "host": HOST,
-        "scope": ["root\\subscription", "root\\NT230Lab", "root\\OpsMonitoring"],
+        "scope": _scope_for(filters, consumers, bindings),
         "filters": filters,
         "consumers": consumers,
         "bindings": bindings,
+    }
+
+
+def make_scenario(
+    *,
+    scenario_id: str,
+    label: int,
+    category: str,
+    variant: str,
+    description: str,
+    tags: list[str],
+    filter_name: str,
+    query: str,
+    consumer_name: str,
+    consumer_class: str,
+    consumer_properties: dict[str, str],
+    event_namespace: str = "root\\cimv2",
+    filter_namespace: str = "root\\subscription",
+    consumer_namespace: str | None = None,
+    creator_sid: str = SID_STUDENT,
+    creator_user: str = USER_STUDENT,
+    processes: list[dict[str, Any]] | None = None,
+    binding_present: bool = True,
+) -> dict[str, Any]:
+    """Build one catalogue entry from a compact object description.
+
+    This keeps the expanded scenarios readable and guarantees that the
+    repository, 5861 event and binding always agree on names and namespaces.
+    """
+    consumer_ns = consumer_namespace or filter_namespace
+    filt = _filter(
+        filter_name,
+        query,
+        event_namespace=event_namespace,
+        namespace=filter_namespace,
+        creator_sid=creator_sid,
+        creator_user=creator_user,
+    )
+    consumer = _consumer(
+        consumer_name,
+        consumer_class,
+        dict(consumer_properties),
+        namespace=consumer_ns,
+        creator_sid=creator_sid,
+        creator_user=creator_user,
+    )
+    bindings = (
+        [
+            _binding(
+                filter_name,
+                consumer_name,
+                namespace=filter_namespace,
+                consumer_namespace=consumer_ns,
+            )
+        ]
+        if binding_present
+        else []
+    )
+    event = event_5861(
+        filter_name,
+        consumer_class,
+        consumer_name,
+        event_namespace,
+        query,
+        consumer_properties,
+        creator_sid,
+        creator_user,
+        binding_namespace=filter_namespace,
+    )
+    return {
+        "scenario_id": scenario_id,
+        "label": label,
+        "category": category,
+        "variant": variant,
+        "description": description,
+        "repository": _repo([filt], [consumer], bindings),
+        "events": [event],
+        "processes": processes or [],
+        "tags": tags,
     }
 
 
@@ -877,6 +971,9 @@ def build_scenarios() -> list[dict[str, Any]]:
         }
     )
 
+    from .expanded_scenarios import build_expanded_scenarios
+
+    scenarios.extend(build_expanded_scenarios())
     return scenarios
 
 

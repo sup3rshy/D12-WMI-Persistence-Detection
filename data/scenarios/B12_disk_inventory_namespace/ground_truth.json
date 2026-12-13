@@ -1,0 +1,18 @@
+{
+  "scenario_id": "B12_disk_inventory_namespace",
+  "label": 0,
+  "category": "benign",
+  "variant": "B12",
+  "description": "Approved disk inventory in root\\Inventory; namespace is not malicious by itself.",
+  "tags": [
+    "hard-negative",
+    "custom-namespace",
+    "inventory"
+  ],
+  "safety": "Inert marker strings only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

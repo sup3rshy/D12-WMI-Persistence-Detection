@@ -1,12 +1,27 @@
 {
   "schema_version": "1.0",
   "generated_by": "simulator.generate_dataset",
-  "scenarios": 15,
-  "benign": 6,
-  "malicious": 9,
+  "scenarios": 40,
+  "benign": 16,
+  "malicious": 24,
   "variants": [
     "V1",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
     "V2",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
     "V3",
     "V4",
     "V5",
@@ -280,6 +295,463 @@
         "registry",
         "wql",
         "commandline"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B7_endpoint_inventory",
+      "label": 0,
+      "category": "benign",
+      "variant": "B7",
+      "description": "Approved inventory: LogFileEventConsumer records computer-system changes.",
+      "tags": [
+        "hard-negative",
+        "inventory"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B8_patch_compliance",
+      "label": 0,
+      "category": "benign",
+      "variant": "B8",
+      "description": "Approved patch compliance job: wusa.exe runs quietly on a timer.",
+      "tags": [
+        "hard-negative",
+        "commandline-consumer",
+        "patching"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B9_process_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "B9",
+      "description": "Approved process audit: LogFileEventConsumer records new processes.",
+      "tags": [
+        "hard-negative",
+        "process-audit"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B10_disk_capacity_smtp",
+      "label": 0,
+      "category": "benign",
+      "variant": "B10",
+      "description": "Approved capacity alert: SMTPEventConsumer warns on low disk space.",
+      "tags": [
+        "hard-negative",
+        "smtp-consumer",
+        "capacity"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B11_gpo_refresh",
+      "label": 0,
+      "category": "benign",
+      "variant": "B11",
+      "description": "Approved policy refresh: gpupdate.exe runs on a timer.",
+      "tags": [
+        "hard-negative",
+        "commandline-consumer",
+        "group-policy"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B12_disk_inventory_namespace",
+      "label": 0,
+      "category": "benign",
+      "variant": "B12",
+      "description": "Approved disk inventory in root\\Inventory; namespace is not malicious by itself.",
+      "tags": [
+        "hard-negative",
+        "custom-namespace",
+        "inventory"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B13_av_service_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "B13",
+      "description": "Approved antivirus service audit through NTEventLogEventConsumer.",
+      "tags": [
+        "hard-negative",
+        "eventlog-consumer",
+        "security-ops"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B14_backup_job",
+      "label": 0,
+      "category": "benign",
+      "variant": "B14",
+      "description": "Approved backup job: robocopy writes to a fixed backup volume.",
+      "tags": [
+        "hard-negative",
+        "commandline-consumer",
+        "backup"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B15_helpdesk_inventory",
+      "label": 0,
+      "category": "benign",
+      "variant": "B15",
+      "description": "Approved helpdesk inventory: systeminfo output is collected on a timer.",
+      "tags": [
+        "hard-negative",
+        "commandline-consumer",
+        "inventory"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "B16_ops_disk_heartbeat",
+      "label": 0,
+      "category": "benign",
+      "variant": "B16",
+      "description": "Approved operations heartbeat in a custom namespace; no sensitive WQL target.",
+      "tags": [
+        "hard-negative",
+        "custom-namespace",
+        "operations"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M10_timer_rundll32",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V10",
+      "description": "V10 payload variation: timer triggers rundll32 with a user-writable DLL path.",
+      "tags": [
+        "V10",
+        "timer",
+        "rundll32"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M11_process_mshta",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V11",
+      "description": "V11 command-line variation: process trigger launches mshta with an inert URL.",
+      "tags": [
+        "V11",
+        "process-wql",
+        "mshta",
+        "network"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M12_service_activescript",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V12",
+      "description": "V12 trigger variation: service modification fires an inline VBScript writer.",
+      "tags": [
+        "V12",
+        "service-wql",
+        "activescript"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M13_process_stop_certutil",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V13",
+      "description": "V13 trigger variation: process deletion launches certutil with a TEST-NET-2 URL.",
+      "tags": [
+        "V13",
+        "process-deletion",
+        "certutil",
+        "network"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M14_process_trace_encoded",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V14",
+      "description": "V14 trigger variation: Win32_ProcessStartTrace plus encoded PowerShell.",
+      "tags": [
+        "V14",
+        "process-trace",
+        "encoded"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M15_custom_namespace_timer",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V15",
+      "description": "V15 namespace/name variation: custom namespace, masqueraded name and a copy payload.",
+      "tags": [
+        "V15",
+        "custom-namespace",
+        "masquerade",
+        "timer"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M16_timer_bitsadmin",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V16",
+      "description": "V16 transfer variation: bitsadmin downloads from a TEST-NET-2 address.",
+      "tags": [
+        "V16",
+        "timer",
+        "bitsadmin",
+        "network"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M17_custom_namespace_script",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V17",
+      "description": "V17 combination: custom namespace, process trigger and JScript network primitive.",
+      "tags": [
+        "V17",
+        "custom-namespace",
+        "activescript",
+        "network"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M18_allowlist_clone_encoded",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V18",
+      "description": "V18 allow-list clone: built-in names, encoded PowerShell and a process trigger.",
+      "tags": [
+        "V18",
+        "allowlist-bypass",
+        "masquerade",
+        "encoded"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M19_timer_wscript",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V19",
+      "description": "V19 script-host variation: timer launches wscript on a user-writable script.",
+      "tags": [
+        "V19",
+        "timer",
+        "wscript"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M20_process_registry_write",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V20",
+      "description": "V20 command variation: cmd writes a Run-key value after a process trigger.",
+      "tags": [
+        "V20",
+        "process-wql",
+        "registry",
+        "cmd"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M21_timer_msiexec",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V21",
+      "description": "V21 installer variation: msiexec retrieves a package from TEST-NET-2.",
+      "tags": [
+        "V21",
+        "timer",
+        "msiexec",
+        "network"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M22_process_rundll32",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V22",
+      "description": "V22 process variant: process trigger launches rundll32 from a user path.",
+      "tags": [
+        "V22",
+        "process-wql",
+        "rundll32"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M23_timer_schtasks",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V23",
+      "description": "V23 command variation: cmd creates a scheduled task from a timer payload.",
+      "tags": [
+        "V23",
+        "timer",
+        "schtasks",
+        "cmd"
+      ],
+      "safety": "Inert marker strings only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "M24_activescript_wscript_shell",
+      "label": 1,
+      "category": "malicious",
+      "variant": "V24",
+      "description": "V24 ActiveScript variation: WScript.Shell launches a marker command invisibly.",
+      "tags": [
+        "V24",
+        "process-wql",
+        "activescript"
       ],
       "safety": "Inert marker strings only; no payload was executed.",
       "host": {

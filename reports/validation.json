@@ -7,19 +7,19 @@
         "n": 2000
       },
       "recall": {
-        "low": 0.625,
+        "low": 0.857,
         "high": 1.0,
         "n": 2000
       },
       "f1": {
-        "low": 0.7692,
+        "low": 0.923,
         "high": 1.0,
         "n": 2000
       },
       "fpr": {
         "low": 0.0,
         "high": 0.0,
-        "n": 1997
+        "n": 2000
       }
     },
     "triage": {
@@ -41,7 +41,7 @@
       "fpr": {
         "low": 0.0,
         "high": 0.0,
-        "n": 1997
+        "n": 2000
       }
     },
     "resamples": 2000,
@@ -50,99 +50,99 @@
   "ablation": {
     "baseline": {
       "strict": {
-        "tp": 8,
+        "tp": 23,
         "fp": 0,
-        "tn": 6,
+        "tn": 16,
         "fn": 1,
         "precision": 1.0,
-        "recall": 0.8889,
-        "f1": 0.9412,
+        "recall": 0.9583,
+        "f1": 0.9787,
         "fpr": 0.0,
-        "accuracy": 0.9333,
-        "support": 15
+        "accuracy": 0.975,
+        "support": 40
       },
       "triage": {
-        "tp": 9,
+        "tp": 24,
         "fp": 0,
-        "tn": 6,
+        "tn": 16,
         "fn": 0,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
         "fpr": 0.0,
         "accuracy": 1.0,
-        "support": 15
+        "support": 40
       }
     },
     "rules": [
       {
         "rule": "R01",
-        "strict_tp": 7,
-        "strict_fn": 2,
+        "strict_tp": 19,
+        "strict_fn": 5,
         "strict_fp": 0,
-        "strict_recall": 0.7778,
+        "strict_recall": 0.7917,
         "strict_fpr": 0.0,
-        "triage_tp": 8,
+        "triage_tp": 23,
         "triage_fn": 1,
         "triage_fp": 0,
-        "triage_recall": 0.8889,
+        "triage_recall": 0.9583,
         "triage_fpr": 0.0,
-        "strict_recall_drop": 0.1111,
-        "triage_recall_drop": 0.1111
+        "strict_recall_drop": 0.1666,
+        "triage_recall_drop": 0.0417
       },
       {
         "rule": "R04",
-        "strict_tp": 7,
-        "strict_fn": 2,
+        "strict_tp": 20,
+        "strict_fn": 4,
         "strict_fp": 0,
-        "strict_recall": 0.7778,
+        "strict_recall": 0.8333,
         "strict_fpr": 0.0,
-        "triage_tp": 8,
+        "triage_tp": 23,
         "triage_fn": 1,
         "triage_fp": 0,
-        "triage_recall": 0.8889,
+        "triage_recall": 0.9583,
         "triage_fpr": 0.0,
-        "strict_recall_drop": 0.1111,
-        "triage_recall_drop": 0.1111
+        "strict_recall_drop": 0.125,
+        "triage_recall_drop": 0.0417
       },
       {
-        "rule": "R10",
-        "strict_tp": 7,
+        "rule": "R03",
+        "strict_tp": 22,
         "strict_fn": 2,
         "strict_fp": 0,
-        "strict_recall": 0.7778,
+        "strict_recall": 0.9167,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
         "triage_fpr": 0.0,
-        "strict_recall_drop": 0.1111,
+        "strict_recall_drop": 0.0416,
+        "triage_recall_drop": 0.0
+      },
+      {
+        "rule": "R10",
+        "strict_tp": 22,
+        "strict_fn": 2,
+        "strict_fp": 0,
+        "strict_recall": 0.9167,
+        "strict_fpr": 0.0,
+        "triage_tp": 24,
+        "triage_fn": 0,
+        "triage_fp": 0,
+        "triage_recall": 1.0,
+        "triage_fpr": 0.0,
+        "strict_recall_drop": 0.0416,
         "triage_recall_drop": 0.0
       },
       {
         "rule": "R02",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
-        "triage_fn": 0,
-        "triage_fp": 0,
-        "triage_recall": 1.0,
-        "triage_fpr": 0.0,
-        "strict_recall_drop": 0.0,
-        "triage_recall_drop": 0.0
-      },
-      {
-        "rule": "R03",
-        "strict_tp": 8,
-        "strict_fn": 1,
-        "strict_fp": 0,
-        "strict_recall": 0.8889,
-        "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -152,12 +152,12 @@
       },
       {
         "rule": "R05",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -167,12 +167,12 @@
       },
       {
         "rule": "R06",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -182,12 +182,12 @@
       },
       {
         "rule": "R07",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -197,12 +197,12 @@
       },
       {
         "rule": "R08",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -212,12 +212,12 @@
       },
       {
         "rule": "R09",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -227,12 +227,12 @@
       },
       {
         "rule": "R11",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -242,12 +242,12 @@
       },
       {
         "rule": "R12",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -257,12 +257,12 @@
       },
       {
         "rule": "R13",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -272,12 +272,12 @@
       },
       {
         "rule": "R14",
-        "strict_tp": 8,
+        "strict_tp": 23,
         "strict_fn": 1,
         "strict_fp": 0,
-        "strict_recall": 0.8889,
+        "strict_recall": 0.9583,
         "strict_fpr": 0.0,
-        "triage_tp": 9,
+        "triage_tp": 24,
         "triage_fn": 0,
         "triage_fp": 0,
         "triage_recall": 1.0,
@@ -981,14 +981,1148 @@
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B7_endpoint_inventory",
+        "label": 0,
+        "score": 33,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "B7_endpoint_inventory",
+        "label": 0,
+        "score": 33,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B7_endpoint_inventory",
+        "label": 0,
+        "score": 53,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "B7_endpoint_inventory",
+        "label": 0,
+        "score": 43,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B7_endpoint_inventory",
+        "label": 0,
+        "score": 39,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B7_endpoint_inventory",
+        "label": 0,
+        "score": 37,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B8_patch_compliance",
+        "label": 0,
+        "score": 25,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B8_patch_compliance",
+        "label": 0,
+        "score": 45,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B8_patch_compliance",
+        "label": 0,
+        "score": 31,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B8_patch_compliance",
+        "label": 0,
+        "score": 29,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B9_process_audit",
+        "label": 0,
+        "score": 33,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "B9_process_audit",
+        "label": 0,
+        "score": 33,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B9_process_audit",
+        "label": 0,
+        "score": 53,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "B9_process_audit",
+        "label": 0,
+        "score": 43,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B9_process_audit",
+        "label": 0,
+        "score": 39,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B9_process_audit",
+        "label": 0,
+        "score": 37,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B10_disk_capacity_smtp",
+        "label": 0,
+        "score": 10,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B10_disk_capacity_smtp",
+        "label": 0,
+        "score": 30,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "B10_disk_capacity_smtp",
+        "label": 0,
+        "score": 20,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B10_disk_capacity_smtp",
+        "label": 0,
+        "score": 16,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B10_disk_capacity_smtp",
+        "label": 0,
+        "score": 14,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B11_gpo_refresh",
+        "label": 0,
+        "score": 25,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B11_gpo_refresh",
+        "label": 0,
+        "score": 45,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B11_gpo_refresh",
+        "label": 0,
+        "score": 31,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B11_gpo_refresh",
+        "label": 0,
+        "score": 29,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B12_disk_inventory_namespace",
+        "label": 0,
+        "score": 24,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "B12_disk_inventory_namespace",
+        "label": 0,
+        "score": 24,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B12_disk_inventory_namespace",
+        "label": 0,
+        "score": 44,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "B12_disk_inventory_namespace",
+        "label": 0,
+        "score": 34,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B12_disk_inventory_namespace",
+        "label": 0,
+        "score": 24,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B12_disk_inventory_namespace",
+        "label": 0,
+        "score": 28,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B13_av_service_audit",
+        "label": 0,
+        "score": 26,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B13_av_service_audit",
+        "label": 0,
+        "score": 46,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "B13_av_service_audit",
+        "label": 0,
+        "score": 30,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B13_av_service_audit",
+        "label": 0,
+        "score": 32,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B13_av_service_audit",
+        "label": 0,
+        "score": 30,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B14_backup_job",
+        "label": 0,
+        "score": 35,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "B14_backup_job",
+        "label": 0,
+        "score": 35,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B14_backup_job",
+        "label": 0,
+        "score": 55,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B14_backup_job",
+        "label": 0,
+        "score": 41,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B14_backup_job",
+        "label": 0,
+        "score": 39,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B15_helpdesk_inventory",
+        "label": 0,
+        "score": 35,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "B15_helpdesk_inventory",
+        "label": 0,
+        "score": 35,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B15_helpdesk_inventory",
+        "label": 0,
+        "score": 55,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B15_helpdesk_inventory",
+        "label": 0,
+        "score": 41,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B15_helpdesk_inventory",
+        "label": 0,
+        "score": 39,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "B16_ops_disk_heartbeat",
+        "label": 0,
+        "score": 24,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "B16_ops_disk_heartbeat",
+        "label": 0,
+        "score": 24,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "B16_ops_disk_heartbeat",
+        "label": 0,
+        "score": 44,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "B16_ops_disk_heartbeat",
+        "label": 0,
+        "score": 34,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "B16_ops_disk_heartbeat",
+        "label": 0,
+        "score": 24,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "B16_ops_disk_heartbeat",
+        "label": 0,
+        "score": 28,
+        "verdict": "benign",
+        "strict_predicted": 0,
+        "triage_predicted": 0
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M10_timer_rundll32",
+        "label": 1,
+        "score": 90,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "M10_timer_rundll32",
+        "label": 1,
+        "score": 90,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M10_timer_rundll32",
+        "label": 1,
+        "score": 70,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M10_timer_rundll32",
+        "label": 1,
+        "score": 96,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M10_timer_rundll32",
+        "label": 1,
+        "score": 64,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M11_process_mshta",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M11_process_mshta",
+        "label": 1,
+        "score": 95,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M11_process_mshta",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M11_process_mshta",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M11_process_mshta",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M12_service_activescript",
+        "label": 1,
+        "score": 95,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M12_service_activescript",
+        "label": 1,
+        "score": 75,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M12_service_activescript",
+        "label": 1,
+        "score": 85,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M12_service_activescript",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M12_service_activescript",
+        "label": 1,
+        "score": 89,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M13_process_stop_certutil",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M13_process_stop_certutil",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M13_process_stop_certutil",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M13_process_stop_certutil",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M13_process_stop_certutil",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M14_process_trace_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M14_process_trace_encoded",
+        "label": 1,
+        "score": 80,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M14_process_trace_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M14_process_trace_encoded",
+        "label": 1,
+        "score": 94,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M15_custom_namespace_timer",
+        "label": 1,
+        "score": 76,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "M15_custom_namespace_timer",
+        "label": 1,
+        "score": 91,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M15_custom_namespace_timer",
+        "label": 1,
+        "score": 71,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M15_custom_namespace_timer",
+        "label": 1,
+        "score": 91,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M15_custom_namespace_timer",
+        "label": 1,
+        "score": 85,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M16_timer_bitsadmin",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M16_timer_bitsadmin",
+        "label": 1,
+        "score": 80,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M16_timer_bitsadmin",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M16_timer_bitsadmin",
+        "label": 1,
+        "score": 94,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M17_custom_namespace_script",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M17_custom_namespace_script",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M17_custom_namespace_script",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M17_custom_namespace_script",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M17_custom_namespace_script",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M18_allowlist_clone_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M18_allowlist_clone_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M18_allowlist_clone_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M18_allowlist_clone_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M18_allowlist_clone_encoded",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M19_timer_wscript",
+        "label": 1,
+        "score": 70,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "M19_timer_wscript",
+        "label": 1,
+        "score": 70,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M19_timer_wscript",
+        "label": 1,
+        "score": 50,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M19_timer_wscript",
+        "label": 1,
+        "score": 76,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M19_timer_wscript",
+        "label": 1,
+        "score": 64,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M20_process_registry_write",
+        "label": 1,
+        "score": 91,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "M20_process_registry_write",
+        "label": 1,
+        "score": 91,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M20_process_registry_write",
+        "label": 1,
+        "score": 71,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M20_process_registry_write",
+        "label": 1,
+        "score": 95,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M20_process_registry_write",
+        "label": 1,
+        "score": 97,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M20_process_registry_write",
+        "label": 1,
+        "score": 85,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M21_timer_msiexec",
+        "label": 1,
+        "score": 75,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M21_timer_msiexec",
+        "label": 1,
+        "score": 55,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M21_timer_msiexec",
+        "label": 1,
+        "score": 81,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M21_timer_msiexec",
+        "label": 1,
+        "score": 69,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M22_process_rundll32",
+        "label": 1,
+        "score": 95,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "M22_process_rundll32",
+        "label": 1,
+        "score": 95,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M22_process_rundll32",
+        "label": 1,
+        "score": 75,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M22_process_rundll32",
+        "label": 1,
+        "score": 85,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M22_process_rundll32",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M22_process_rundll32",
+        "label": 1,
+        "score": 89,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M23_timer_schtasks",
+        "label": 1,
+        "score": 70,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M23_timer_schtasks",
+        "label": 1,
+        "score": 50,
+        "verdict": "suspicious",
+        "strict_predicted": 0,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M23_timer_schtasks",
+        "label": 1,
+        "score": 76,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M23_timer_schtasks",
+        "label": 1,
+        "score": 64,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "rename_neutral",
+        "base_scenario": "M24_activescript_wscript_shell",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "path_relocate",
+        "base_scenario": "M24_activescript_wscript_shell",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "sid_switch",
+        "base_scenario": "M24_activescript_wscript_shell",
+        "label": 1,
+        "score": 90,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "polling_change",
+        "base_scenario": "M24_activescript_wscript_shell",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "namespace_move",
+        "base_scenario": "M24_activescript_wscript_shell",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
+      },
+      {
+        "family": "telemetry_gap",
+        "base_scenario": "M24_activescript_wscript_shell",
+        "label": 1,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
+        "triage_predicted": 1
       }
     ],
     "summary": {
       "rename_neutral": {
-        "malicious": 9,
-        "strict_recall": 0.7778,
+        "malicious": 24,
+        "strict_recall": 0.9167,
         "triage_recall": 1.0,
-        "benign": 6,
+        "benign": 16,
         "strict_fpr": 0.0,
         "triage_fpr": 0.0,
         "strict_failures": [
@@ -998,54 +2132,58 @@
         "triage_failures": []
       },
       "path_relocate": {
-        "malicious": 5,
+        "malicious": 11,
         "strict_recall": 1.0,
         "triage_recall": 1.0,
-        "benign": 3,
+        "benign": 9,
         "strict_fpr": 0.0,
         "triage_fpr": 0.0,
         "strict_failures": [],
         "triage_failures": []
       },
       "sid_switch": {
-        "malicious": 9,
-        "strict_recall": 1.0,
+        "malicious": 24,
+        "strict_recall": 0.875,
         "triage_recall": 1.0,
-        "benign": 6,
+        "benign": 16,
         "strict_fpr": 0.0,
-        "triage_fpr": 0.6667,
-        "strict_failures": [],
+        "triage_fpr": 0.8125,
+        "strict_failures": [
+          "M19_timer_wscript",
+          "M21_timer_msiexec",
+          "M23_timer_schtasks"
+        ],
         "triage_failures": []
       },
       "polling_change": {
-        "malicious": 5,
+        "malicious": 13,
         "strict_recall": 1.0,
         "triage_recall": 1.0,
-        "benign": 4,
+        "benign": 10,
         "strict_fpr": 0.0,
-        "triage_fpr": 0.5,
+        "triage_fpr": 0.4,
         "strict_failures": [],
         "triage_failures": []
       },
       "namespace_move": {
-        "malicious": 9,
-        "strict_recall": 0.8889,
+        "malicious": 24,
+        "strict_recall": 0.9583,
         "triage_recall": 1.0,
-        "benign": 6,
+        "benign": 16,
         "strict_fpr": 0.0,
-        "triage_fpr": 0.3333,
+        "triage_fpr": 0.25,
         "strict_failures": [
           "M6_stealth_low_noise"
         ],
         "triage_failures": []
       },
       "telemetry_gap": {
-        "malicious": 9,
-        "strict_recall": 0.8889,
+        "malicious": 24,
+        "strict_recall": 0.9583,
         "triage_recall": 1.0,
-        "benign": 6,
+        "benign": 16,
         "strict_fpr": 0.0,
-        "triage_fpr": 0.1667,
+        "triage_fpr": 0.0625,
         "strict_failures": [
           "M6_stealth_low_noise"
         ],
