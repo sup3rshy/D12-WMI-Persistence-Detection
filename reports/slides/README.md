@@ -1,11 +1,11 @@
 # Slide D12 - WMI Persistence Detection
 
-Bộ slide hoàn chỉnh 20 trang, thiết kế theo style D12: nền tối, accent cam/cyan,
+Bộ slide hoàn chỉnh 21 trang, thiết kế theo style D12: nền tối, accent cam/cyan,
 kicker + title + card, không dùng ảnh nền phụ thuộc mạng.
 
 ## File chính
 
-- `D12-WMI-Persistence-Full.pptx` - bản editable (python-pptx), 20 slide.
+- `D12-WMI-Persistence-Full.pptx` - bản editable (python-pptx), 21 slide.
 - `D12-WMI-Persistence-Full.pdf` - bản export để trình chiếu.
 
 ## Nội dung
@@ -31,7 +31,8 @@ kicker + title + card, không dùng ảnh nền phụ thuộc mạng.
 | 17 | Metrics + validation |
 | 18 | Giới hạn |
 | 19 | Rubric A/B/C/D + tái lập |
-| 20 | Takeaways / cảm ơn |
+| 20 | Demo video (khung chèn video) |
+| 21 | Takeaways / cảm ơn |
 
 ## Tái sinh
 

@@ -199,7 +199,7 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 - [`docs/07-dataset-card.md`](docs/07-dataset-card.md) - data card
 - [`docs/08-kich-ban-demo-poc.md`](docs/08-kich-ban-demo-poc.md) - kịch bản quay clip PoC thuần (chạy trực tiếp, show bằng chứng)
 - [`docs/09-kich-ban-demo-dataset.md`](docs/09-kich-ban-demo-dataset.md) - kịch bản quay clip dataset/detector
-- [`reports/slides/D12-WMI-Persistence-Full.pptx`](reports/slides/D12-WMI-Persistence-Full.pptx) - slide hoàn chỉnh 20 trang (editable)
+- [`reports/slides/D12-WMI-Persistence-Full.pptx`](reports/slides/D12-WMI-Persistence-Full.pptx) - slide hoàn chỉnh 21 trang (editable)
 - [`reports/slides/D12-WMI-Persistence-Full.pdf`](reports/slides/D12-WMI-Persistence-Full.pdf) - bản PDF để trình chiếu
 - [`reports/slides/D12-PoC-Detector-Core-Engine.pptx`](reports/slides/D12-PoC-Detector-Core-Engine.pptx) - bản section 15 trang (PoC + detector), tùy chọn
 

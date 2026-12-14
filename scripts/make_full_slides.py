@@ -1,4 +1,4 @@
-"""Build the complete D12 slide deck (20 slides).
+"""Build the complete D12 slide deck (21 slides).
 
 Run from the repo root:
     python3 scripts/make_full_slides.py
@@ -11,7 +11,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from pptx.enum.text import PP_ALIGN
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.util import Inches, Pt
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -559,7 +559,30 @@ add_footer(slide, 19)
 add_notes(slide, "Minh chứng rubric A/B/C/D và tái lập: run_all, 56 test, 82 checksum, git sạch.")
 
 # --------------------------------------------------------------------------- #
-# 20 - takeaways
+# 20 - demo video placeholder
+# --------------------------------------------------------------------------- #
+slide = add_slide(prs)
+add_kicker(slide, "06 • DEMO")
+add_title(slide, "Demo video: PoC + detector", "Video 16:29 · 1280×720 · 315 MB. Chèn vào khung 16:9 bên dưới; nên trim còn 2-4 phút khi trình bày.")
+# 16:9 video frame
+add_box(slide, 0.9, 1.85, 8.6, 4.84, fill=PANEL2, border=ORANGE, radius=0.03, line_width=1.2)
+add_text(slide, 1.12, 2.02, 8.0, 0.25, ["VIDEO DEMO"], 8.5, ORANGE, True)
+add_text(slide, 1.12, 6.25, 8.0, 0.25, ["16:29 · 1280×720 · MKV/H.264"], 8.5, MUTED, True)
+# play button
+add_box(slide, 4.62, 3.7, 1.12, 1.12, fill=ORANGE, border=ORANGE, radius=0.5)
+add_text(slide, 4.62, 3.82, 1.12, 0.8, ["▶"], 30, BG, True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+add_text(slide, 3.7, 5.05, 3.0, 0.3, ["Demo PoC + detector"], 11, TEXT, True, align=PP_ALIGN.CENTER)
+# right panel
+add_box(slide, 9.75, 1.85, 2.9, 4.84, fill=PANEL, border=BORDER)
+add_text(slide, 9.95, 2.02, 2.5, 0.25, ["CHÈN VIDEO"], 8.5, CYAN, True)
+add_text(slide, 9.95, 2.35, 2.5, 1.3, ["Insert → Video", "→ This Device...", "Chọn file .mkv", "(hoặc convert .mp4)"], 10.5, TEXT, line_spacing=1.15)
+add_text(slide, 9.95, 3.85, 2.5, 0.25, ["GỢI Ý"], 8.5, ORANGE, True)
+add_text(slide, 9.95, 4.18, 2.5, 1.8, ["PoC V1: tạo object + marker", "Detector: B6 / M8", "Reboot + cleanup", "", "Nếu cần, trim 2-4 phút."], 9.5, MUTED, line_spacing=1.15)
+add_footer(slide, 20)
+add_notes(slide, "Khung video 16:9 đã đặt sẵn. Trong PowerPoint: Insert -> Video -> This Device, chọn file MKV/MP4. Không nên nhúng nguyên file 315 MB; nên trim còn 2-4 phút hoặc link tới file cùng thư mục. Nếu trình chiếu trên máy khác, copy video đi kèm.")
+
+# --------------------------------------------------------------------------- #
+# 21 - takeaways
 # --------------------------------------------------------------------------- #
 slide = add_slide(prs)
 add_kicker(slide, "TỔNG KẾT")
@@ -580,7 +603,7 @@ add_text(slide, 0.7, 5.6, 6.0, 0.4, ["Hỏi & đáp"], 15, MUTED)
 add_text(slide, 7.4, 4.75, 5.2, 0.25, ["NHÓM THỰC HIỆN"], 8.5, DIM, True)
 add_text(slide, 7.4, 5.05, 5.2, 0.3, ["Nhan_laptop · LVy-H · Sup3rshy"], 12, TEXT, True)
 add_text(slide, 7.4, 5.45, 5.2, 0.3, ["NT230 · D12 · MITRE ATT&CK T1546.003"], 9.5, ORANGE)
-add_footer(slide, 20)
+add_footer(slide, 21)
 add_notes(slide, "Ba điều: WMI bị lạm dụng, bộ ba object là persistence, phát hiện cần nhiều nguồn + context. Cảm ơn và Q&A.")
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
