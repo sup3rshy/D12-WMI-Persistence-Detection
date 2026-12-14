@@ -5,6 +5,8 @@ kicker + title + card, không dùng ảnh nền phụ thuộc mạng.
 
 ## File chính
 
+- `slide-WMI-Event-Subscription-la-gi.pptx` / `.pdf` / `.png` - slide lẻ thay thế đúng slide "WMI Event Subscription là gì?" bị lỗi trong deck gốc (trang 10).
+
 - `D12-WMI-Persistence-Full.pptx` - bản editable (python-pptx), 21 slide.
 - `D12-WMI-Persistence-Full.pdf` - bản export để trình chiếu.
 
