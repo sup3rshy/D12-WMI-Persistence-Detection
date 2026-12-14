@@ -199,6 +199,8 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 - [`docs/07-dataset-card.md`](docs/07-dataset-card.md) - data card
 - [`docs/08-kich-ban-demo-poc.md`](docs/08-kich-ban-demo-poc.md) - kịch bản quay clip PoC thuần (chạy trực tiếp, show bằng chứng)
 - [`docs/09-kich-ban-demo-dataset.md`](docs/09-kich-ban-demo-dataset.md) - kịch bản quay clip dataset/detector
+- [`reports/slides/D12-PoC-Detector-Core-Engine.pptx`](reports/slides/D12-PoC-Detector-Core-Engine.pptx) - slide PoC + detector core engine (15 slide, editable)
+- [`reports/slides/D12-PoC-Detector-Core-Engine.pdf`](reports/slides/D12-PoC-Detector-Core-Engine.pdf) - bản PDF để trình chiếu
 
 ---
 
