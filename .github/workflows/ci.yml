@@ -64,6 +64,12 @@ jobs:
           python - <<'PY'
           import json
           payload = json.load(open("/tmp/alerts.json"))
-          assert payload["summary"]["scenarios"] == 15, payload["summary"]
+          manifest = json.load(open("data/manifest.json"))
+          assert payload["summary"]["scenarios"] == manifest["scenarios"], payload["summary"]
+          assert payload["summary"]["benign"] == manifest["benign"], payload["summary"]
+          assert (
+              payload["summary"]["malicious"] + payload["summary"]["suspicious"]
+              == manifest["malicious"]
+          ), payload["summary"]
           print("scenarios:", payload["summary"])
           PY
