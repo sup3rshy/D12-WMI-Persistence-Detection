@@ -811,3 +811,5 @@ score = min(100, sum(evidence.weight))
 - Muốn chạy VM: [`docs/05-reproduction.md`](05-reproduction.md)
 - Muốn biết giới hạn: [`docs/07-dataset-card.md`](07-dataset-card.md) mục 7
 - Muốn map rubric: [`docs/rubric-mapping.md`](rubric-mapping.md)
+- Muốn quay clip PoC: [`docs/08-kich-ban-demo-poc.md`](08-kich-ban-demo-poc.md)
+- Muốn quay clip dataset/detector: [`docs/09-kich-ban-demo-dataset.md`](09-kich-ban-demo-dataset.md)
