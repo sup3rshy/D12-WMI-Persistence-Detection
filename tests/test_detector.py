@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -129,6 +130,24 @@ def test_encoded_action_adds_evidence() -> None:
     assessment = assess_subscription(sub)
     rule_ids = {item.rule_id for item in assessment.evidence}
     assert {"R01", "R02", "R04"}.issubset(rule_ids)
+    assert assessment.critical is True
+    assert assessment.blocked is True
+    assert assessment.policy == "critical-override"
+    assert assessment.score == 100
+
+    # The same string in a log-only consumer does not execute anything, so it
+    # must stay context-scoped and must not become a hard block.
+    log_sub = replace(
+        sub,
+        consumer_class="LogFileEventConsumer",
+        consumer_properties={
+            "LogFilePath": r"C:\ProgramData\Audit\events.log",
+            "Text": "powershell.exe -EncodedCommand AAAA",
+        },
+    )
+    log_assessment = assess_subscription(log_sub)
+    assert log_assessment.critical is False
+    assert log_assessment.blocked is False
 
 
 def test_allowlist_does_not_hide_strong_evidence() -> None:

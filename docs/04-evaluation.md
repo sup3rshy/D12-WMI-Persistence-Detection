@@ -81,7 +81,7 @@ Artefacts:
 | M19_timer_wscript | 1 | 70 | malicious | R01, R04, R05, R09, R13 |
 | M1_cmd_marker_timer | 1 | 100 | malicious | R01, R14, R04, R10, R05, R09, R13 |
 | M20_process_registry_write | 1 | 91 | malicious | R01, R04, R07, R05, R09, R13, R08 |
-| M21_timer_msiexec | 1 | 75 | malicious | R03, R01, R09, R13 |
+| M21_timer_msiexec | 1 | 100 | malicious | R03, R01, R09, R13 (critical override) |
 | M22_process_rundll32 | 1 | 95 | malicious | R01, R04, R07, R05, R08, R09, R13 |
 | M23_timer_schtasks | 1 | 70 | malicious | R01, R04, R05, R09, R13 |
 | M24_activescript_wscript_shell | 1 | 100 | malicious | R01, R04, R06, R07, R05, R08, R09, R13 |
@@ -96,6 +96,12 @@ Artefacts:
 
 Không có false positive ở cả hai operating point. False negative duy nhất ở
 strict là M6, được thiết kế để kiểm tra giới hạn của detector.
+
+> **Critical override:** R02/R03/R14 có thể đặt `blocked=true` và `score=100`
+> bất kể tổng điểm, nhưng chỉ trong consumer thực thi hoặc child process tương
+> ứng. M21 là ví dụ: chỉ có R01+R03+R09+R13 nhưng R03 critical nên được
+> hard-override lên 100. Đây là tín hiệu policy cho EDR/SOAR, không phải
+> process kill; detector offline vẫn chỉ trả JSON/CLI.
 
 > Điểm cuối là `min(100, tổng weight)`. Vì vậy các scenario 100 điểm có tổng
 > weight thô lớn hơn 100.
@@ -118,11 +124,11 @@ strict là M6, được thiết kế để kiểm tra giới hạn của detecto
 | 65 | 23 | 0 | 16 | 1 | 1.000 | 0.958 | 0.979 | 0.000 |
 | 70 | 23 | 0 | 16 | 1 | 1.000 | 0.958 | 0.979 | 0.000 |
 | 75 | 20 | 0 | 16 | 4 | 1.000 | 0.833 | 0.909 | 0.000 |
-| 80 | 19 | 0 | 16 | 5 | 1.000 | 0.792 | 0.884 | 0.000 |
-| 85 | 19 | 0 | 16 | 5 | 1.000 | 0.792 | 0.884 | 0.000 |
-| 90 | 18 | 0 | 16 | 6 | 1.000 | 0.750 | 0.857 | 0.000 |
-| 95 | 14 | 0 | 16 | 10 | 1.000 | 0.583 | 0.737 | 0.000 |
-| 100 | 12 | 0 | 16 | 12 | 1.000 | 0.500 | 0.667 | 0.000 |
+| 80 | 20 | 0 | 16 | 4 | 1.000 | 0.833 | 0.909 | 0.000 |
+| 85 | 20 | 0 | 16 | 4 | 1.000 | 0.833 | 0.909 | 0.000 |
+| 90 | 19 | 0 | 16 | 5 | 1.000 | 0.792 | 0.884 | 0.000 |
+| 95 | 15 | 0 | 16 | 9 | 1.000 | 0.625 | 0.769 | 0.000 |
+| 100 | 13 | 0 | 16 | 11 | 1.000 | 0.542 | 0.703 | 0.000 |
 
 Diễn giải:
 
@@ -214,9 +220,10 @@ M10-M24 kiểm tra các bề mặt mới: rundll32 (`M10`, `M22`), mshta (`M11`)
 service modification (`M12`), process deletion (`M13`), `Win32_ProcessStartTrace`
 (`M14`), custom namespace (`M15`, `M17`), bitsadmin (`M16`), allow-list clone
 (`M18`), wscript (`M19`), reg add (`M20`), msiexec (`M21`), schtasks (`M23`) và
-ActiveScript WScript.Shell (`M24`). Tất cả đều ≥ 70 điểm; M21 thấp nhất (75) vì
-chỉ có R01+R03+R09+R13, cho thấy một payload không có LOLBin/path vẫn đủ vượt
-ngưỡng nhờ network primitive.
+ActiveScript WScript.Shell (`M24`). Tất cả đều ≥ 70 điểm. M19/M23 thấp nhất
+(70) vì chỉ có R01+R04+R05+R09+R13; M21 chỉ có R01+R03+R09+R13 nhưng R03 là
+critical indicator nên được hard-override lên 100, thể hiện chính sách
+"không để tín hiệu tải mã từ xa bị pha loãng bởi tổng điểm".
 
 ## 5. Kiểm chứng trên host thật (read-only)
 

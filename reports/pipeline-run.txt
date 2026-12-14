@@ -74,7 +74,7 @@ M18_allowlist_clone_encoded                1   100  malicious
 M19_timer_wscript                          1    70  malicious
 M1_cmd_marker_timer                        1   100  malicious
 M20_process_registry_write                 1    91  malicious
-M21_timer_msiexec                          1    75  malicious
+M21_timer_msiexec                          1   100  malicious
 M22_process_rundll32                       1    95  malicious
 M23_timer_schtasks                         1    70  malicious
 M24_activescript_wscript_shell             1   100  malicious
@@ -92,7 +92,7 @@ triage: TP=24 FP=0 TN=16 FN=0 precision=1.000 recall=1.000 f1=1.000 fpr=0.000
 reports -> reports
 [4/5] running tests
 ........................................................                 [100%]
-56 passed in 7.04s
+56 passed in 6.82s
 [5/5] artefacts
 alerts.json
 confusion_matrix.csv

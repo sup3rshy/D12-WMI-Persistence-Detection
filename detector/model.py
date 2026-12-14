@@ -33,6 +33,7 @@ class Evidence:
     title: str
     weight: int
     detail: str
+    critical: bool = False
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -40,6 +41,7 @@ class Evidence:
             "title": self.title,
             "weight": self.weight,
             "detail": self.detail,
+            "critical": self.critical,
         }
 
 
@@ -117,6 +119,9 @@ class Assessment:
     evidence: list[Evidence] = field(default_factory=list)
     allowlisted: bool = False
     matched_allowlist: str = ""
+    critical: bool = False
+    blocked: bool = False
+    policy: str = ""
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -125,6 +130,9 @@ class Assessment:
             "verdict": self.verdict,
             "allowlisted": self.allowlisted,
             "matched_allowlist": self.matched_allowlist,
+            "critical": self.critical,
+            "blocked": self.blocked,
+            "policy": self.policy,
             "filter": {
                 "name": self.subscription.filter_name,
                 "namespace": self.subscription.filter_namespace,

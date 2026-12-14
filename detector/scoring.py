@@ -63,9 +63,10 @@ def assess_subscription(
     thresholds = thresholds or DEFAULT_THRESHOLDS
     evidence = evaluate_rules(sub, events, processes, exclude_rules=exclude_rules)
 
+    critical = [item for item in evidence if item.critical]
     allow_id = _allowlist_match(sub, allowlist or [])
     strong = [item for item in evidence if item.weight >= 20]
-    if allow_id and not strong:
+    if allow_id and not strong and not critical:
         return Assessment(
             subscription=sub,
             score=0,
@@ -83,16 +84,35 @@ def assess_subscription(
             matched_allowlist=allow_id,
         )
 
-    score = min(100, sum(item.weight for item in evidence))
-    if score >= thresholds["malicious"]:
+    if critical:
+        # A high-confidence execution indicator must not be diluted by the
+        # additive score. This is a *detection policy* signal for an EDR/SOAR
+        # integration; the offline detector itself does not terminate processes.
+        score = 100
         verdict = "malicious"
-    elif score >= thresholds["suspicious"]:
-        verdict = "suspicious"
+        blocked = True
+        policy = "critical-override"
     else:
-        verdict = "benign"
+        score = min(100, sum(item.weight for item in evidence))
+        if score >= thresholds["malicious"]:
+            verdict = "malicious"
+        elif score >= thresholds["suspicious"]:
+            verdict = "suspicious"
+        else:
+            verdict = "benign"
+        blocked = False
+        policy = ""
 
     evidence.sort(key=lambda item: (-item.weight, item.rule_id))
-    return Assessment(subscription=sub, score=score, verdict=verdict, evidence=evidence)
+    return Assessment(
+        subscription=sub,
+        score=score,
+        verdict=verdict,
+        evidence=evidence,
+        critical=bool(critical),
+        blocked=blocked,
+        policy=policy,
+    )
 
 
 def analyze_bundle(

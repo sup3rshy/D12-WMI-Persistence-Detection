@@ -168,6 +168,17 @@ python3 -m detector.cli scan --scenario data/scenarios/M8_allowlist_clone
 > creation và payload ghi marker. Detector chấm 100 và không allow-list, chứng
 > minh allow-list không chỉ so tên."
 
+**Ghi chú critical override (nếu muốn chiếu thêm):**
+
+```bash
+python3 -m detector.cli scan --scenario data/scenarios/M21_timer_msiexec
+```
+
+Kỳ vọng: `policy: CRITICAL OVERRIDE (blocked=true)` và score 100 dù tổng
+weight thô chỉ 75. Giải thích: R03 network retrieval trong consumer thực thi
+là tín hiệu high-confidence, không bị pha loãng bởi tổng điểm; đây là policy
+cho EDR/SOAR, không phải process kill.
+
 ### Cảnh 6 - Event-only (4:50-5:30)
 
 **Thao tác:**

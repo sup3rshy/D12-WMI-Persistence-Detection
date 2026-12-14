@@ -27,7 +27,7 @@ M18_allowlist_clone_encoded,1,malicious,100,malicious,1,1
 M19_timer_wscript,1,malicious,70,malicious,1,1
 M1_cmd_marker_timer,1,malicious,100,malicious,1,1
 M20_process_registry_write,1,malicious,91,malicious,1,1
-M21_timer_msiexec,1,malicious,75,malicious,1,1
+M21_timer_msiexec,1,malicious,100,malicious,1,1
 M22_process_rundll32,1,malicious,95,malicious,1,1
 M23_timer_schtasks,1,malicious,70,malicious,1,1
 M24_activescript_wscript_shell,1,malicious,100,malicious,1,1

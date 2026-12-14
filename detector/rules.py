@@ -129,6 +129,7 @@ def rule_encoded_payload(sub: Subscription) -> list[Evidence]:
                 25,
                 "Consumer action contains an encoding/obfuscation primitive "
                 "(-EncodedCommand, FromBase64String, [char[]] ...).",
+                critical=sub.consumer_class in HIGH_RISK_CONSUMERS,
             )
         ]
     return []
@@ -145,6 +146,7 @@ def rule_network_indicator(sub: Subscription) -> list[Evidence]:
                 30,
                 f"Action references remote content ({match.group(0)}); "
                 "a permanent subscription must not be a download cradle.",
+                critical=sub.consumer_class in HIGH_RISK_CONSUMERS,
             )
         ]
     return []
@@ -351,6 +353,7 @@ def rule_wmiprvse_children(
     if sub.consumer_class not in HIGH_RISK_CONSUMERS:
         return []
     suspicious: list[str] = []
+    critical = False
     for proc in processes:
         parent = str(proc.get("ParentImage") or "").lower()
         if "wmiprvse.exe" not in parent:
@@ -364,6 +367,8 @@ def rule_wmiprvse_children(
             or RE_USER_WRITABLE.search(image)
         ):
             suspicious.append(command or image)
+            if RE_ENCODED.search(command) or RE_NETWORK.search(command):
+                critical = True
     if suspicious:
         return [
             Evidence(
@@ -372,6 +377,7 @@ def rule_wmiprvse_children(
                 20,
                 "Consumer execution produced: "
                 + " | ".join(suspicious[:3]),
+                critical=critical,
             )
         ]
     return []

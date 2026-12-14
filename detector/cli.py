@@ -32,13 +32,16 @@ def _print_bundle(result: dict[str, Any]) -> None:
     print(f"scenario : {result['scenario_id']}  (label={result['label']})")
     print(f"category : {result['category']}")
     print(f"verdict  : {result['verdict'].upper()}   score={result['score']}/100")
+    if any(item.get("blocked") for item in result["subscriptions"]):
+        print("policy   : CRITICAL OVERRIDE (blocked=true, score forced to 100)")
     print(f"truth    : {result['description']}".rstrip())
     print("-" * 78)
     for assessment in result["subscriptions"]:
         sub = assessment["consumer"]
         filt = assessment["filter"]
+        blocked = " [BLOCKED]" if assessment.get("blocked") else ""
         print(
-            f"[{assessment['verdict']:>10}] {assessment['score']:>3}  "
+            f"[{assessment['verdict']:>10}]{blocked} {assessment['score']:>3}  "
             f"{filt['name']} -> {sub['class']}:{sub['name']}"
         )
         print(

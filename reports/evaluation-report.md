@@ -37,7 +37,7 @@
 | `M19_timer_wscript` | 1 | 70 | malicious | R01, R04, R05, R09 |
 | `M1_cmd_marker_timer` | 1 | 100 | malicious | R01, R14, R04, R10 |
 | `M20_process_registry_write` | 1 | 91 | malicious | R01, R04, R07, R05 |
-| `M21_timer_msiexec` | 1 | 75 | malicious | R03, R01, R09, R13 |
+| `M21_timer_msiexec` | 1 | 100 | malicious | R03, R01, R09, R13 |
 | `M22_process_rundll32` | 1 | 95 | malicious | R01, R04, R07, R05 |
 | `M23_timer_schtasks` | 1 | 70 | malicious | R01, R04, R05, R09 |
 | `M24_activescript_wscript_shell` | 1 | 100 | malicious | R01, R04, R06, R07 |
@@ -73,11 +73,11 @@
 | 65 | 23 | 0 | 16 | 1 | 1.000 | 0.958 | 0.979 | 0.000 |
 | 70 | 23 | 0 | 16 | 1 | 1.000 | 0.958 | 0.979 | 0.000 |
 | 75 | 20 | 0 | 16 | 4 | 1.000 | 0.833 | 0.909 | 0.000 |
-| 80 | 19 | 0 | 16 | 5 | 1.000 | 0.792 | 0.884 | 0.000 |
-| 85 | 19 | 0 | 16 | 5 | 1.000 | 0.792 | 0.884 | 0.000 |
-| 90 | 18 | 0 | 16 | 6 | 1.000 | 0.750 | 0.857 | 0.000 |
-| 95 | 14 | 0 | 16 | 10 | 1.000 | 0.583 | 0.737 | 0.000 |
-| 100 | 12 | 0 | 16 | 12 | 1.000 | 0.500 | 0.667 | 0.000 |
+| 80 | 20 | 0 | 16 | 4 | 1.000 | 0.833 | 0.909 | 0.000 |
+| 85 | 20 | 0 | 16 | 4 | 1.000 | 0.833 | 0.909 | 0.000 |
+| 90 | 19 | 0 | 16 | 5 | 1.000 | 0.792 | 0.884 | 0.000 |
+| 95 | 15 | 0 | 16 | 9 | 1.000 | 0.625 | 0.769 | 0.000 |
+| 100 | 13 | 0 | 16 | 11 | 1.000 | 0.542 | 0.703 | 0.000 |
 
 ## Bootstrap 95% confidence intervals
 
@@ -100,7 +100,7 @@ Score impact of disabling one rule at a time (baseline: strict recall 0.958, tri
 
 | Rule | Strict recall | Triage recall | Strict recall drop | Triage recall drop |
 |---|---:|---:|---:|---:|
-| R01 | 0.792 | 0.958 | 0.167 | 0.042 |
+| R01 | 0.833 | 0.958 | 0.125 | 0.042 |
 | R04 | 0.833 | 0.958 | 0.125 | 0.042 |
 | R03 | 0.917 | 1.000 | 0.042 | 0.000 |
 | R10 | 0.917 | 1.000 | 0.042 | 0.000 |
@@ -123,12 +123,12 @@ Deterministic mutations of the catalogue, evaluated but never used to choose wei
 |---|---:|---:|---:|---:|---:|---:|
 | rename_neutral | 24 | 0.917 | 1.000 | 16 | 0.000 | 0.000 |
 | path_relocate | 11 | 1.000 | 1.000 | 9 | 0.000 | 0.000 |
-| sid_switch | 24 | 0.875 | 1.000 | 16 | 0.000 | 0.812 |
+| sid_switch | 24 | 0.917 | 1.000 | 16 | 0.000 | 0.812 |
 | polling_change | 13 | 1.000 | 1.000 | 10 | 0.000 | 0.400 |
 | namespace_move | 24 | 0.958 | 1.000 | 16 | 0.000 | 0.250 |
 | telemetry_gap | 24 | 0.958 | 1.000 | 16 | 0.000 | 0.062 |
 
-Strict-threshold misses after mutation: `M19_timer_wscript`, `M21_timer_msiexec`, `M23_timer_schtasks`, `M4_delayed_custom_namespace`, `M6_stealth_low_noise`.
+Strict-threshold misses after mutation: `M19_timer_wscript`, `M23_timer_schtasks`, `M4_delayed_custom_namespace`, `M6_stealth_low_noise`.
 
 ## External validation
 
@@ -442,7 +442,7 @@ V20 command variation: cmd writes a Run-key value after a process trigger.
 
 V21 installer variation: msiexec retrieves a package from TEST-NET-2.
 
-- score **75** / verdict **malicious** - `Update Worker` -> `CommandLineEventConsumer:Update Worker Action`
+- score **100** / verdict **malicious** - `Update Worker` -> `CommandLineEventConsumer:Update Worker Action`
   - `R03` (+30) Network retrieval in consumer action: Action references remote content (http://); a permanent subscription must not be a download cradle.
   - `R01` (+25) High-risk permanent consumer class: CommandLineEventConsumer executes an action automatically when the filter fires; it is the preferred T1546.003 consumer type.
   - `R09` (+10) Subscription created by a non-SYSTEM principal: CreatorSID S-1-5-21-1004336348-1177238915-682003330-1001 (NT230LAB\student) is not LOCAL SYSTEM; WMI persistence is normally installed by an interactive user or attacker context.

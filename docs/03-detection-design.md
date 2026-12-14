@@ -154,7 +154,35 @@ score = min(100, sum(evidence.weight))
 if score >= 60: verdict = "malicious"
 elif score >= 40: verdict = "suspicious"
 else: verdict = "benign"
+
+# Critical override (không phụ thuộc tổng điểm)
+if any(item.critical for item in evidence):
+    score = 100
+    verdict = "malicious"
+    blocked = True
+    policy = "critical-override"
 ```
+
+### 4.1 Critical override là gì?
+
+Đây là lớp **policy** tách khỏi scoring để tránh "pha loãng" một tín hiệu
+high-confidence:
+
+- **R02** encoded/obfuscation trong `CommandLineEventConsumer` hoặc
+  `ActiveScriptEventConsumer` → critical.
+- **R03** network retrieval trong hai consumer thực thi trên → critical.
+- **R14** `WmiPrvSE` sinh child có encoded/network → critical.
+
+Các trường hợp **không** critical:
+
+- cùng chuỗi `-EncodedCommand` nằm trong `LogFileEventConsumer.Text` hoặc
+  `SMTPEventConsumer.Message` — chỉ là text, không thực thi;
+- `R03` trong consumer không thực thi;
+- `R14` chỉ có user-writable path nhưng không encoded/network.
+
+Khi critical, `Assessment` có `blocked=true`, `score=100`,
+`policy="critical-override"`, và allow-list **không** được phép che. Đây là tín
+hiệu để tích hợp EDR/SOAR; detector offline **không** tự kill process.
 
 Allow-list (`detector/baseline_allowlist.json`) khớp **chính xác**:
 
@@ -164,9 +192,9 @@ Allow-list (`detector/baseline_allowlist.json`) khớp **chính xác**:
 - `event_namespace`
 - `creator_sid` (nếu có)
 
-Nếu khớp và **không** có evidence nào có trọng số >= 20, object được coi là
-benign với điểm 0. Nếu có evidence mạnh (encoded, network, LOLBin...), allow-list
-bị vô hiệu. Điều này ngăn attacker chỉ cần copy tên built-in là né toàn bộ detector.
+Nếu khớp, **không** có evidence weight >= 20 và **không** có critical evidence,
+object được coi là benign với điểm 0. Nếu có evidence mạnh hoặc critical,
+allow-list bị vô hiệu. Điều này ngăn attacker chỉ cần copy tên built-in là né toàn bộ detector.
 
 Entry duy nhất hiện tại là `SCM Event Log Filter` / `NTEventLogEventConsumer`,
 lấy từ host thật.
@@ -247,7 +275,7 @@ Bảng đầy đủ 40 scenario, sinh từ `reports/per_scenario.csv`:
 | `M19_timer_wscript` | 70 | malicious | R01, R04, R05, R09, R13 |
 | `M1_cmd_marker_timer` | 100 | malicious | R01, R14, R04, R10, R05, R09, R13 |
 | `M20_process_registry_write` | 91 | malicious | R01, R04, R07, R05, R09, R13, R08 |
-| `M21_timer_msiexec` | 75 | malicious | R03, R01, R09, R13 |
+| `M21_timer_msiexec` | 100 | malicious | R03, R01, R09, R13 (critical override) |
 | `M22_process_rundll32` | 95 | malicious | R01, R04, R07, R05, R08, R09, R13 |
 | `M23_timer_schtasks` | 70 | malicious | R01, R04, R05, R09, R13 |
 | `M24_activescript_wscript_shell` | 100 | malicious | R01, R04, R06, R07, R05, R08, R09, R13 |

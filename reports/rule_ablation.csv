@@ -1,5 +1,5 @@
 rule,strict_tp,strict_fn,strict_fp,strict_recall,strict_fpr,triage_tp,triage_fn,triage_fp,triage_recall,triage_fpr,strict_recall_drop,triage_recall_drop
-R01,19,5,0,0.7917,0.0,23,1,0,0.9583,0.0,0.1666,0.0417
+R01,20,4,0,0.8333,0.0,23,1,0,0.9583,0.0,0.125,0.0417
 R04,20,4,0,0.8333,0.0,23,1,0,0.9583,0.0,0.125,0.0417
 R03,22,2,0,0.9167,0.0,24,0,0,1.0,0.0,0.0416,0.0
 R10,22,2,0,0.9167,0.0,24,0,0,1.0,0.0,0.0416,0.0

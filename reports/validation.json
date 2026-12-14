@@ -77,17 +77,17 @@
     "rules": [
       {
         "rule": "R01",
-        "strict_tp": 19,
-        "strict_fn": 5,
+        "strict_tp": 20,
+        "strict_fn": 4,
         "strict_fp": 0,
-        "strict_recall": 0.7917,
+        "strict_recall": 0.8333,
         "strict_fpr": 0.0,
         "triage_tp": 23,
         "triage_fn": 1,
         "triage_fp": 0,
         "triage_recall": 0.9583,
         "triage_fpr": 0.0,
-        "strict_recall_drop": 0.1666,
+        "strict_recall_drop": 0.125,
         "triage_recall_drop": 0.0417
       },
       {
@@ -1508,7 +1508,7 @@
         "family": "sid_switch",
         "base_scenario": "M11_process_mshta",
         "label": 1,
-        "score": 95,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1643,7 +1643,7 @@
         "family": "sid_switch",
         "base_scenario": "M14_process_trace_encoded",
         "label": 1,
-        "score": 80,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1661,7 +1661,7 @@
         "family": "telemetry_gap",
         "base_scenario": "M14_process_trace_encoded",
         "label": 1,
-        "score": 94,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1724,7 +1724,7 @@
         "family": "sid_switch",
         "base_scenario": "M16_timer_bitsadmin",
         "label": 1,
-        "score": 80,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1742,7 +1742,7 @@
         "family": "telemetry_gap",
         "base_scenario": "M16_timer_bitsadmin",
         "label": 1,
-        "score": 94,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1940,7 +1940,7 @@
         "family": "rename_neutral",
         "base_scenario": "M21_timer_msiexec",
         "label": 1,
-        "score": 75,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1949,16 +1949,16 @@
         "family": "sid_switch",
         "base_scenario": "M21_timer_msiexec",
         "label": 1,
-        "score": 55,
-        "verdict": "suspicious",
-        "strict_predicted": 0,
+        "score": 100,
+        "verdict": "malicious",
+        "strict_predicted": 1,
         "triage_predicted": 1
       },
       {
         "family": "namespace_move",
         "base_scenario": "M21_timer_msiexec",
         "label": 1,
-        "score": 81,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -1967,7 +1967,7 @@
         "family": "telemetry_gap",
         "base_scenario": "M21_timer_msiexec",
         "label": 1,
-        "score": 69,
+        "score": 100,
         "verdict": "malicious",
         "strict_predicted": 1,
         "triage_predicted": 1
@@ -2143,14 +2143,13 @@
       },
       "sid_switch": {
         "malicious": 24,
-        "strict_recall": 0.875,
+        "strict_recall": 0.9167,
         "triage_recall": 1.0,
         "benign": 16,
         "strict_fpr": 0.0,
         "triage_fpr": 0.8125,
         "strict_failures": [
           "M19_timer_wscript",
-          "M21_timer_msiexec",
           "M23_timer_schtasks"
         ],
         "triage_failures": []
