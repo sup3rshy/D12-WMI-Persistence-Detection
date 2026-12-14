@@ -197,7 +197,7 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 - [`docs/05-reproduction.md`](docs/05-reproduction.md) - các bước tái lập trong VM
 - [`docs/06-safety.md`](docs/06-safety.md) - ràng buộc an toàn, VM guard và lần chạy thật có rollback
 - [`docs/07-dataset-card.md`](docs/07-dataset-card.md) - data card
-- [`docs/08-kich-ban-demo-poc.md`](docs/08-kich-ban-demo-poc.md) - kịch bản quay clip PoC trong VM
+- [`docs/08-kich-ban-demo-poc.md`](docs/08-kich-ban-demo-poc.md) - kịch bản quay clip PoC thuần (chạy trực tiếp, show bằng chứng)
 - [`docs/09-kich-ban-demo-dataset.md`](docs/09-kich-ban-demo-dataset.md) - kịch bản quay clip dataset/detector
 
 ---

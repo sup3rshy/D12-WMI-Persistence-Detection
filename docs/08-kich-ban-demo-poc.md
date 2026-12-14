@@ -1,111 +1,88 @@
-# 08 - Kịch bản quay clip PoC
+# 08 - Kịch bản quay clip PoC (thuần PoC)
 
-**Mục tiêu clip:** chứng minh PoC T1546.003 chạy thật trong VM snapshot, tạo
-filter/consumer/binding, marker xuất hiện, cleanup sạch, và có bằng chứng
-persistence qua reboot.
+**Mục tiêu clip:** chứng minh PoC **chạy thật** trong VM snapshot, tạo đủ
+filter/consumer/binding, marker xuất hiện, có event 5861, có evidence JSON,
+cleanup sạch và có bằng chứng persistence qua reboot.
 
-**Thời lượng mục tiêu:** 6-8 phút.  
-**Độ phân giải:** 1920x1080, 30 fps.  
-**Công cụ gợi ý:** OBS Studio + micro; bật cursor highlight và zoom nhẹ khi gõ lệnh.
+**Thời lượng mục tiêu:** 5-6 phút.
+**Độ phân giải:** 1920x1080, 30 fps.
+**Công cụ:** OBS + micro; cursor highlight; font PowerShell 20-22.
 
-> **Tuyệt đối không** quay màn hình nhập password. Đăng nhập VM trước khi bấm
-> record. Không chạy `Create` trên laptop vật lý; chỉ chạy trong VM có snapshot.
+> Clip này **chỉ quay PoC**. Không quay detector, dataset hay rubric trong cùng
+> clip — các phần đó đã có clip riêng ở [`docs/09`](09-kich-ban-demo-dataset.md).
 
 ---
 
-## 0. Chuẩn bị trước khi quay (làm 1 lần)
+## 0. Vì sao chạy thẳng, không dry-run trong clip?
 
-- [ ] VM `NT230-D12-WinLab` đang ở snapshot `clean-baseline`, đã poweroff.
-- [ ] Copy repo vào VM, ví dụ `C:\NT230\D12-WMI-Persistence-Detection`.
-- [ ] Trong VM đã cài PowerShell 5.1 và Guest Additions 7.0.26.
-- [ ] Đã test trước toàn bộ lệnh dưới đây **không quay**.
-- [ ] Xóa marker cũ và object sót:
+`-DryRun` chỉ in cấu hình, **không gọi `Set-WmiInstance`**, nên `created=[]`.
+Nó hữu ích để test variant trước khi chạy, nhưng **không tạo bằng chứng thật**.
+
+Trong clip này:
+
+- **Không quay dry-run.** Nếu muốn kiểm tra, chạy dry-run **trước khi bấm
+  record**, xong xóa file demo.
+- **Quay `Create` trực tiếp** trong VM có snapshot.
+- An toàn vì: VM guard, snapshot `clean-baseline`, prefix `NT230_D12_`, cleanup
+  tự động, và rollback sau khi quay.
+
+Nếu bạn muốn giữ dry-run để giải thích an toàn, hãy quay nó thành **clip phụ 30
+giây**, không trộn vào clip PoC chính.
+
+---
+
+## 1. Chuẩn bị trước khi quay (off-camera)
+
+- [ ] VM `NT230-D12-WinLab` ở snapshot `clean-baseline`, đã poweroff.
+- [ ] Copy repo vào VM: `C:\NT230\D12-WMI-Persistence-Detection`.
+- [ ] PowerShell 5.1, Guest Additions 7.0.26, đã đăng nhập trước khi quay.
+- [ ] Test trước toàn bộ lệnh dưới đây, sau đó cleanup + restore snapshot.
+- [ ] Xóa marker/object cũ:
   ```powershell
   Remove-Item C:\Users\Public\nt230_d12_marker.txt -ErrorAction SilentlyContinue
   .\poc\Invoke-WmiSubscription.ps1 -Variant V1 -Action Remove
   ```
-- [ ] Kiểm tra không còn object:
+- [ ] Kiểm tra rỗng:
   ```powershell
   Get-CimInstance -Namespace root\subscription -ClassName __EventFilter |
     Where-Object Name -like 'NT230_D12_*'
   ```
-- [ ] Đặt font PowerShell 20-22, cửa sổ 1280x800, tắt thông báo Windows.
-- [ ] Chuẩn bị sẵn 2 cửa sổ: VM PowerShell (trái) và WSL/terminal host (phải).
-- [ ] Đặt tên file: `D12-PoC-V1-demo.mp4`.
+- [ ] Đặt font 20-22, cửa sổ 1280x800, tắt notification.
+- [ ] Đặt tên file: `D12-PoC-V1-thuan.mp4`.
 
-### Checklist an toàn
-
-- [ ] Chỉ quay trong VM; không quay host vật lý.
-- [ ] Không dùng `-Force` trên máy thật.
-- [ ] Sau khi quay: `-Action Remove`, kiểm tra rỗng, restore snapshot
-      `clean-baseline`, poweroff.
-- [ ] Không để lộ password, hostname cá nhân, email, token.
+> Không quay màn hình nhập password. Không chạy `Create` trên laptop vật lý.
 
 ---
 
-## 1. Bố cục hình
+## 2. Storyboard
 
-```text
-+---------------------------------------------------------------+
-|  VM Windows 10 - PowerShell elevated (trái, 70% màn hình)      |
-|                                                               |
-|  C:\NT230\D12-WMI-Persistence-Detection>                      |
-|  .\poc\Invoke-WmiSubscription.ps1 ...                          |
-|                                                               |
-+-----------------------------------+---------------------------+
-|  WSL/terminal host (phải, 30%)    |  Slide/overlay nhỏ        |
-|  python3 -m detector.cli ...      |  "T1546.003 - WMI"        |
-+-----------------------------------+---------------------------+
-```
-
-- Góc dưới trái: overlay nhỏ ghi **V1 - Timer + CommandLineEventConsumer**.
-- Khi chạy lệnh dài, zoom nhẹ vào vùng command line.
-- Chuyển cảnh bằng cut, không dùng hiệu ứng phức tạp.
-
----
-
-## 2. Kịch bản từng cảnh
-
-| Thời gian | Cảnh | Hình ảnh | Lời thoại chính |
-|---:|---|---|---|
-| 0:00-0:20 | Mở đầu | Slide tiêu đề | Giới thiệu D12, T1546.003, mục tiêu clip |
-| 0:20-0:50 | Cơ chế | Slide 3 object hoặc `docs/02` | Filter -> binding -> consumer; vì sao persistent |
-| 0:50-1:20 | VM guard | VM PowerShell | Đây là VirtualBox; guard từ chối host vật lý |
-| 1:20-2:10 | Dry-run | PowerShell | Chạy `-DryRun`: không tạo object, chỉ in config |
-| 2:10-3:30 | Create thật | PowerShell | Tạo V1 `-Keep`; marker xuất hiện sau ~20s |
-| 3:30-4:20 | Object + 5861 | PowerShell | 3 object; 5861 ghi nhận; giải thích từng object |
-| 4:20-5:00 | Cleanup | PowerShell | `-Action Remove`; kiểm tra rỗng |
-| 5:00-5:50 | Reboot evidence | File/JSON | Object sống qua reboot, marker tạo lại |
-| 5:50-6:40 | Detector | Host terminal | Quét evidence thật, `MALICIOUS 60/100` |
-| 6:40-7:10 | Kết | Slide/VM | Rollback snapshot; rubric A; không chạy host |
+| Thời gian | Cảnh | Bằng chứng phải thấy |
+|---:|---|---|
+| 0:00-0:20 | Mở đầu | Title D12 / T1546.003 |
+| 0:20-0:50 | VM guard | `VirtualBox`, snapshot context |
+| 0:50-2:10 | Chạy Create trực tiếp | Timeline tạo object + marker |
+| 2:10-3:10 | Kiểm tra object | 1 filter, 1 consumer, 1 binding |
+| 3:10-3:50 | 5861 + collector | Event 5861, repository counts |
+| 3:50-4:20 | Cleanup | `removed=4`, kiểm tra rỗng |
+| 4:20-5:00 | Rebooting evidence | Object sống qua reboot, marker tạo lại |
+| 5:00-5:20 | Kết + rollback | Snapshot restore, poweroff |
 
 ### Cảnh 0 - Mở đầu (0:00-0:20)
 
-**Hình:** slide tiêu đề:
+**Hình:** slide:
 
 ```text
 D12 - WMI Event Subscription Persistence
-T1546.003 - PoC + Detector
+T1546.003 - PoC V1 (run directly in snapshot VM)
 ```
 
 **Lời thoại:**
 
-> "Đây là demo PoC T1546.003: tạo permanent WMI event subscription trong một
-> VM Windows 10 có snapshot. Mục tiêu chỉ là ghi marker text, không có payload
-> thật, không network, không credential."
+> "Đây là clip PoC thuần: mình chạy trực tiếp variant V1 trong VM Windows 10 có
+> snapshot, không dùng dry-run. Mục tiêu là tạo permanent WMI subscription, ghi
+> marker text, rồi thu bằng chứng và cleanup."
 
-### Cảnh 1 - Cơ chế (0:20-0:50)
-
-**Hình:** slide hoặc mở [`docs/02-mechanism.md`](02-mechanism.md) mục 2.
-
-**Lời thoại:**
-
-> "Một subscription gồm ba object: `__EventFilter` quyết định khi nào chạy,
-> `__EventConsumer` quyết định chạy gì, và `__FilterToConsumerBinding` nối hai
-> object. Sau khi tạo, WMI service giữ chúng trong repository, nên process của
-> attacker không cần còn sống."
-
-### Cảnh 2 - Kiểm tra VM guard (0:50-1:20)
+### Cảnh 1 - Xác nhận VM (0:20-0:50)
 
 **Thao tác:**
 
@@ -114,50 +91,27 @@ cd C:\NT230\D12-WMI-Persistence-Detection
 Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model
 ```
 
-**Kỳ vọng:** `innotek GmbH` / `VirtualBox`.
-
-**Lời thoại:**
-
-> "Script có VM guard: nếu không phát hiện hypervisor, nó từ chối tạo object.
-> Đây là lớp bảo vệ để không bao giờ chạy PoC trên laptop vật lý."
-
-### Cảnh 3 - Dry-run (1:20-2:10)
-
-**Thao tác:**
-
-```powershell
-.\poc\Invoke-WmiSubscription.ps1 -Variant V1 -DryRun `
-  -EvidencePath .\reports\poc-dryrun\demo-v1.json
-```
-
-Sau đó mở file:
-
-```powershell
-Get-Content .\reports\poc-dryrun\demo-v1.json |
-  Select-String 'dry_run|created|ConsumerClass|EventNamespace'
-```
-
 **Kỳ vọng:**
 
-- `"dry_run": true`
-- `"created": []`
-- `ConsumerClass: CommandLineEventConsumer`
-- `EventNamespace: root\default`
+```text
+Manufacturer : innotek GmbH
+Model        : VirtualBox
+```
 
 **Lời thoại:**
 
-> "Trước khi tạo thật, mình chạy dry-run. Script chỉ in cấu hình, không gọi
-> `Set-WmiInstance`. `created` rỗng chứng minh chưa có object nào được tạo.
-> Đây cũng là cách kiểm tra variant trước khi chạy trong VM."
+> "Đây là VirtualBox, không phải laptop vật lý. Script có VM guard; nếu không
+> phát hiện hypervisor, nó từ chối tạo object. Mình đang ở snapshot sạch và sẽ
+> rollback sau khi quay."
 
-### Cảnh 4 - Tạo subscription thật (2:10-3:30)
+### Cảnh 2 - Chạy Create trực tiếp (0:50-2:10)
 
 **Thao tác:**
 
 ```powershell
 Remove-Item C:\Users\Public\nt230_d12_marker.txt -ErrorAction SilentlyContinue
 .\poc\Invoke-WmiSubscription.ps1 -Variant V1 -WaitForMarker -Keep `
-  -EvidencePath .\reports\poc-v1-demo.json
+  -EvidencePath .\reports\poc-v1-thuan.json
 Get-Content C:\Users\Public\nt230_d12_marker.txt
 ```
 
@@ -172,127 +126,114 @@ NT230-D12-MARKER
 
 **Lời thoại:**
 
-> "Mình dùng `-Keep` để giữ object lại quan sát. Timer 15 giây, consumer là
-> `CommandLineEventConsumer`, chạy `cmd.exe /c echo` ghi marker. Marker xuất
-> hiện sau khoảng 20 giây. Đây là hành vi persistence thật, nhưng payload chỉ
-> là text."
+> "Mình chạy thẳng `Create` với `-Keep` để giữ object lại lấy bằng chứng. Timer
+> 15 giây; consumer CommandLine chạy `cmd.exe /c echo` ghi marker. Marker xuất
+> hiện sau khoảng 20 giây. Đây là execution thật, nhưng payload chỉ là text
+> marker."
 
 **Nếu marker chưa thấy:** tăng `-TimeoutSeconds 120`; kiểm tra
-`EventNamespace = root\default`; không cắt cảnh, giải thích đang chờ timer.
+`EventNamespace = root\default`; không cắt cảnh.
 
-### Cảnh 5 - Kiểm tra object và 5861 (3:30-4:20)
+### Cảnh 3 - Kiểm tra ba object (2:10-3:10)
 
 **Thao tác:**
 
 ```powershell
-.\poc\Invoke-WmiSubscription.ps1 -Variant V1 -Action Status
 Get-CimInstance -Namespace root\subscription -ClassName __EventFilter |
   Where-Object Name -like 'NT230_D12_*' |
   Format-List Name, Query, EventNamespace
+Get-CimInstance -Namespace root\subscription -ClassName __EventConsumer |
+  Where-Object Name -like 'NT230_D12_*' |
+  Format-List Name, __CLASS
 Get-CimInstance -Namespace root\subscription -ClassName __FilterToConsumerBinding |
   Where-Object { "$($_.Filter)" -like '*NT230_D12_*' } |
   Format-List Filter, Consumer
 ```
 
-**Kỳ vọng:** 1 filter, 1 consumer, 1 binding.
+**Kỳ vọng:** đúng 1 filter, 1 consumer, 1 binding.
 
 **Lời thoại:**
 
-> "Đây là đúng ba object của một permanent subscription. Filter nằm trong
+> "Đây là ba object của một permanent subscription. Filter nằm trong
 > `root\subscription`, nhưng `EventNamespace` là `root\default` vì
-> `__TimerEvent` được phục vụ từ đó. Đây là lỗi cấu hình đầu tiên mình gặp
-> trong lab và đã sửa."
+> `__TimerEvent` được phục vụ từ đó. Binding nối filter với consumer."
 
-Nếu muốn chiếu 5861:
+### Cảnh 4 - Event 5861 + evidence JSON + collector (3:10-3:50)
+
+**Thao tác:**
 
 ```powershell
 Get-WinEvent -LogName Microsoft-Windows-WMI-Activity/Operational -MaxEvents 100 |
   Where-Object Id -eq 5861 |
   Select-Object -First 1 TimeCreated, Message |
   Format-List
+
+$e = Get-Content .\reports\poc-v1-thuan.json -Raw | ConvertFrom-Json
+$e | Select-Object variant, action, marker_seen, cleanup, verdict
+$e.timeline | Format-Table time, step, detail -AutoSize
+
+.\collector\Collect-WmiSubscriptions.ps1 -OutputPath .\reports\demo-repository.json
+$r = Get-Content .\reports\demo-repository.json -Raw | ConvertFrom-Json
+"filters=$($r.filters.Count) consumers=$($r.consumers.Count) bindings=$($r.bindings.Count)"
 ```
 
-**Lời thoại thêm:**
+**Lời thoại:**
 
-> "Event 5861 chứa nguyên definition của filter và consumer. Detector có thể
-> dựng lại subscription từ log này ngay cả khi không query được repository."
+> "Đây là event 5861: nó chứa nguyên definition của filter và consumer. Evidence
+> JSON có timeline, `marker_seen`, trạng thái cleanup và verdict. Collector
+> read-only xác nhận repository có đúng 1 filter, 1 consumer, 1 binding. Đây là
+> bằng chứng độc lập, không chỉ là output của script."
 
-### Cảnh 6 - Cleanup (4:20-5:00)
+### Cảnh 5 - Cleanup (3:50-4:20)
 
 **Thao tác:**
 
 ```powershell
 .\poc\Invoke-WmiSubscription.ps1 -Variant V1 -Action Remove
+Remove-Item C:\Users\Public\nt230_d12_marker.txt -ErrorAction SilentlyContinue
 Get-CimInstance -Namespace root\subscription -ClassName __EventFilter |
   Where-Object Name -like 'NT230_D12_*'
 ```
 
-**Kỳ vọng:** `removed=4`; lệnh kiểm tra không trả về gì.
+**Kỳ vọng:** `removed=4`; lệnh kiểm tra không trả về gì; marker cũng bị xóa.
 
 **Lời thoại:**
 
-> "Cleanup xóa cả filter, consumer, binding và timer. Đây là bằng chứng
-> auto-cleanup hoạt động, không để lại persistence sau demo."
+> "Cleanup xóa filter, consumer, binding và timer. Lệnh kiểm tra cuối không còn
+> object nào, nên không để lại persistence sau demo."
 
-### Cảnh 7 - Bằng chứng reboot (5:00-5:50)
+### Cảnh 6 - Bằng chứng reboot (4:20-5:00)
 
-**Hình:** mở file trên host hoặc VM:
+**Hình:** mở file (trên host hoặc VM):
 
 ```text
 reports/vm-live/reboot/summary.json
 reports/vm-live/reboot/marker-after-reboot.txt
+reports/vm-live/reboot/objects-after-reboot.txt
 ```
 
 **Lời thoại:**
 
-> "Đây là lần chạy reboot đã thực hiện trước đó. V1 được tạo với `-Keep`, marker
-> bị xóa trước khi reboot. Sau khi VM boot lại, repository vẫn còn 1 filter,
+> "Đây là bằng chứng từ lần chạy reboot trước đó. V1 được tạo với `-Keep`, marker
+> bị xóa trước khi reboot. Sau khi boot lại, repository vẫn còn 1 filter,
 > 1 consumer, 1 binding; timer tạo lại marker lúc 14:12:15Z, sau boot
-> 14:11:14Z. Cleanup xóa 4 object và snapshot được restore."
+> 14:11:14Z. Cleanup xóa 4 object và snapshot được restore. Đây là persistence
+> thật, không chỉ là object lúc tạo."
 
-**Nếu quay live:** dùng harness
+**Nếu muốn quay live:** dùng
 [`scripts/vm/Reboot-Persistence-Test.ps1`](../scripts/vm/Reboot-Persistence-Test.ps1),
-nhưng clip sẽ dài hơn 60-90 giây; nên dùng evidence có sẵn và nói rõ.
+nhưng clip sẽ dài thêm 60-90 giây. Nếu quay live, ghi rõ "phase Verify" và show
+`summary.json` ngay sau khi script chạy.
 
-### Cảnh 8 - Detector trên dữ liệu thật (5:50-6:40)
-
-**Hình:** terminal WSL/host.
-
-**Thao tác:**
-
-```bash
-cd /mnt/d/D12-WMI-Persistence-Detection
-python3 -m detector.cli scan --scenario reports/vm-live/reboot
-```
-
-**Kỳ vọng:**
-
-```text
-verdict  : MALICIOUS   score=60/100
-+25 R01 ...
-+15 R04 ...
-+10 R05 ...
-+10 R09 ...
-```
+### Cảnh 7 - Kết và rollback (5:00-5:20)
 
 **Lời thoại:**
 
-> "Detector chấm dữ liệu thật là `MALICIOUS 60/100`: R01 consumer class,
-> R04 command interpreter, R05 user-writable path, R09 non-SYSTEM creator.
-> Điểm 60 thay vì 70 vì event 5861 thật ghi user SYSTEM, nên R13 không kích
-> hoạt. Đây là khác biệt telemetry thật, không phải lỗi detector."
+> "Tóm lại: PoC chạy trực tiếp trong VM snapshot, tạo đúng ba object, marker
+> xuất hiện, event 5861 và collector xác nhận, cleanup sạch, và có bằng chứng
+> sống qua reboot. Toàn bộ nằm trong VM; laptop vật lý không tạo object."
 
-### Cảnh 9 - Kết và rollback (6:40-7:10)
-
-**Hình:** VM desktop hoặc slide tổng kết.
-
-**Lời thoại:**
-
-> "Clip này chứng minh PoC chạy thật trong VM, tạo đúng ba object, marker xuất
-> hiện, cleanup sạch, và có bằng chứng persistence qua reboot. Toàn bộ chạy
-> trong VM có snapshot; laptop vật lý không bao giờ tạo object."
-
-**Thao tác sau khi ngừng quay:**
+**Sau khi ngừng quay:**
 
 ```bash
 VBoxManage snapshot "NT230-D12-WinLab" restore clean-baseline
@@ -301,62 +242,97 @@ VBoxManage discardstate "NT230-D12-WinLab"
 
 ---
 
-## 3. Lệnh copy nhanh (dán vào PowerShell)
+## 3. Checklist bằng chứng phải có trong clip
+
+- [ ] `Manufacturer/Model` = VirtualBox (chứng minh VM).
+- [ ] Output `timer-created` + `subscription-created`.
+- [ ] Marker `NT230-D12-MARKER` hiển thị.
+- [ ] 1 `__EventFilter`, 1 `__EventConsumer`, 1 binding.
+- [ ] Event 5861 hiển thị.
+- [ ] Evidence JSON: `variant`, `action`, `marker_seen`, `cleanup`, `verdict`,
+      `timeline`.
+- [ ] Collector: `filters=1 consumers=1 bindings=1`.
+- [ ] Cleanup: `removed=4` và kiểm tra rỗng.
+- [ ] Reboot evidence: `verdict=persisted`, marker tạo lại sau boot.
+- [ ] Rollback snapshot.
+
+---
+
+## 4. Lệnh copy nhanh
 
 ```powershell
 cd C:\NT230\D12-WMI-Persistence-Detection
 Get-CimInstance Win32_ComputerSystem | Select-Object Manufacturer, Model
 
-.\poc\Invoke-WmiSubscription.ps1 -Variant V1 -DryRun `
-  -EvidencePath .\reports\poc-dryrun\demo-v1.json
-Get-Content .\reports\poc-dryrun\demo-v1.json |
-  Select-String 'dry_run|created|ConsumerClass|EventNamespace'
-
 Remove-Item C:\Users\Public\nt230_d12_marker.txt -ErrorAction SilentlyContinue
 .\poc\Invoke-WmiSubscription.ps1 -Variant V1 -WaitForMarker -Keep `
-  -EvidencePath .\reports\poc-v1-demo.json
+  -EvidencePath .\reports\poc-v1-thuan.json
 Get-Content C:\Users\Public\nt230_d12_marker.txt
-.\poc\Invoke-WmiSubscription.ps1 -Variant V1 -Action Status
+
+Get-CimInstance -Namespace root\subscription -ClassName __EventFilter |
+  Where-Object Name -like 'NT230_D12_*' |
+  Format-List Name, Query, EventNamespace
+Get-CimInstance -Namespace root\subscription -ClassName __EventConsumer |
+  Where-Object Name -like 'NT230_D12_*' |
+  Format-List Name, __CLASS
+Get-CimInstance -Namespace root\subscription -ClassName __FilterToConsumerBinding |
+  Where-Object { "$($_.Filter)" -like '*NT230_D12_*' } |
+  Format-List Filter, Consumer
+
+Get-WinEvent -LogName Microsoft-Windows-WMI-Activity/Operational -MaxEvents 100 |
+  Where-Object Id -eq 5861 |
+  Select-Object -First 1 TimeCreated, Message |
+  Format-List
+
+$e = Get-Content .\reports\poc-v1-thuan.json -Raw | ConvertFrom-Json
+$e | Select-Object variant, action, marker_seen, cleanup, verdict
+$e.timeline | Format-Table time, step, detail -AutoSize
+
+.\collector\Collect-WmiSubscriptions.ps1 -OutputPath .\reports\demo-repository.json
+$r = Get-Content .\reports\demo-repository.json -Raw | ConvertFrom-Json
+"filters=$($r.filters.Count) consumers=$($r.consumers.Count) bindings=$($r.bindings.Count)"
 
 .\poc\Invoke-WmiSubscription.ps1 -Variant V1 -Action Remove
+Remove-Item C:\Users\Public\nt230_d12_marker.txt -ErrorAction SilentlyContinue
 Get-CimInstance -Namespace root\subscription -ClassName __EventFilter |
   Where-Object Name -like 'NT230_D12_*'
 ```
 
 ---
 
-## 4. Phương án dự phòng
+## 5. Phương án dự phòng
 
-| Sự cố | Xử lý khi đang quay |
+| Sự cố | Xử lý |
 |---|---|
-| Marker chưa xuất hiện | Nói "timer chưa tới", tăng `-TimeoutSeconds`, chờ; không cắt cảnh |
-| `Access denied` | Kiểm tra PowerShell đã elevated; dừng, mở lại elevated, quay lại cảnh |
-| VM guard từ chối | Đang ở host vật lý — **dừng**, chuyển vào VM |
-| Không có 5861 | Giải thích log có thể bị tắt; dùng repository mode; không fake |
-| Detector không có trong VM | Chuyển sang host WSL, quét `reports/vm-live/reboot` |
-| Quên cleanup | Dừng quay, chạy `-Action Remove`, kiểm tra rỗng, quay lại cảnh cleanup |
+| Marker chưa thấy | Tăng `-TimeoutSeconds 120`; kiểm tra `root\default` |
+| `Access denied` | PowerShell chưa elevated; mở lại elevated rồi quay lại cảnh |
+| VM guard từ chối | Đang ở host vật lý — dừng, chuyển vào VM |
+| Không có 5861 | Log bị tắt; bật `wevtutil sl ... /e:true`; không fake |
+| Collector lỗi | Bỏ cảnh collector, dùng object + 5861 làm bằng chứng chính |
+| Cleanup lỗi | Dừng quay, chạy `-Action Remove`, kiểm tra rỗng, rollback snapshot |
+| Không muốn chạy live reboot | Dùng evidence có sẵn và nói rõ "lần chạy trước" |
 
 ---
 
-## 5. Sau khi quay
+## 6. Sau khi quay
 
 - [ ] Chạy `-Action Remove`; kiểm tra không còn `NT230_D12_*`.
 - [ ] Restore snapshot `clean-baseline`; `discardstate`; poweroff.
 - [ ] Kiểm tra clip không lộ password/hostname cá nhân.
-- [ ] Lưu file: `D12-PoC-V1-demo.mp4`.
-- [ ] Ghi chú clip đã dùng evidence reboot có sẵn hay quay live.
+- [ ] Lưu file: `D12-PoC-V1-thuan.mp4`.
+- [ ] Nếu có quay dry-run, để riêng clip phụ, không trộn vào clip chính.
 
 ---
 
-## 6. Lời thoại liền mạch (nếu muốn đọc liền)
+## 7. Lời thoại liền mạch
 
-> "Đây là demo PoC T1546.003 trong VM Windows 10 có snapshot. Một permanent
-> WMI subscription gồm filter, consumer và binding. Mình kiểm tra guard trước:
-> đây là VirtualBox, nên script cho phép chạy. Mình chạy dry-run trước để chứng
-> minh không tạo object — `created` rỗng. Sau đó chạy V1 với `-Keep`: timer 15
-> giây, consumer CommandLine ghi marker text. Marker xuất hiện sau khoảng 20
-> giây. Kiểm tra repository thấy đúng 1 filter, 1 consumer, 1 binding; event
-> 5861 chứa definition. Cleanup xóa 4 object và kiểm tra rỗng. Bằng chứng reboot
-> cho thấy object sống qua reboot và marker được tạo lại. Detector chấm dữ liệu
-> thật là MALICIOUS 60/100. Cuối cùng mình restore snapshot để trả VM về trạng
-> thái sạch."
+> "Đây là clip PoC thuần. Mình chạy trực tiếp V1 trong VM Windows 10 có snapshot.
+> Kiểm tra nhanh: đây là VirtualBox, nên guard cho phép chạy. Mình tạo V1 với
+> `-WaitForMarker -Keep`; timer 15 giây, consumer CommandLine ghi marker text.
+> Marker xuất hiện sau khoảng 20 giây. Repository có đúng 1 filter, 1 consumer,
+> 1 binding; event 5861 chứa definition; evidence JSON có timeline và trạng thái
+> marker; collector read-only xác nhận đúng counts. Cleanup xóa 4 object và kiểm
+> tra rỗng. Bằng chứng reboot cho thấy object sống qua reboot và marker được tạo
+> lại. Cuối cùng mình restore snapshot để trả VM về trạng thái sạch. Không có
+> dry-run trong clip vì dry-run không tạo object — bằng chứng phải là execution
+> thật."
