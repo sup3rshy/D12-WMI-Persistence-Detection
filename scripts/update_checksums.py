@@ -31,10 +31,16 @@ def _targets() -> list[Path]:
     return [path for path in paths if path.exists()]
 
 
+def _canonical_bytes(path: Path) -> bytes:
+    """Hash text telemetry independently of CRLF/LF checkout differences."""
+    data = path.read_bytes()
+    return data.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+
+
 def compute_checksums() -> str:
     lines = []
     for path in _targets():
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        digest = hashlib.sha256(_canonical_bytes(path)).hexdigest()
         lines.append(f"{digest}  {path.relative_to(ROOT).as_posix()}")
     return "\n".join(lines) + "\n"
 
