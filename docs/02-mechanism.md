@@ -33,9 +33,9 @@ Có hai loại subscription:
 ```powershell
 $filter = Set-WmiInstance -Namespace root\subscription -Class __EventFilter -Arguments @{
     Name           = 'NT230_D12_V1_Filter'
-    EventNamespace = 'root\cimv2'
+    EventNamespace = 'root\default'
     QueryLanguage  = 'WQL'
-    Query          = "SELECT * FROM __TimerEvent WHERE TimerID = 'NT230D12TimerV1' AND NumEvents = 1"
+    Query          = "SELECT * FROM __TimerEvent WHERE TimerID = 'NT230D12TimerV1'"
 }
 ```
 
@@ -96,8 +96,11 @@ orphan vì đó là dấu vết forensics, nhưng mức điểm thấp hơn.
 
 ```sql
 SELECT * FROM __TimerEvent
-WHERE TimerID = 'NT230D12TimerV1' AND NumEvents = 1
+WHERE TimerID = 'NT230D12TimerV1'
 ```
+
+Có thể thêm `AND NumEvents > 0` nếu muốn chỉ nhận event có ít nhất một lần
+timer tích lũy. Không nên dùng `NumEvents = 1` như một cờ "chạy một lần".
 
 Cần một object `__IntervalTimerInstruction` trong `root\default`:
 
@@ -109,7 +112,12 @@ Set-WmiInstance -Namespace root\default -Class __IntervalTimerInstruction -Argum
 }
 ```
 
-- `NumEvents = 1` làm subscription chỉ chạy một lần.
+- `NumEvents` là **số event timer đã tích lũy**, không phải cờ bật/tắt.
+  `NumEvents = 1` chỉ khớp khi đúng một event đang chờ; nếu timer fire nhiều
+  lần trước khi WMI giao event, giá trị có thể là 2, 3... và filter sẽ không
+  khớp. Vì vậy PoC V1 bỏ điều kiện này; dataset M1 dùng `NumEvents > 0`.
+- Nếu muốn subscription chỉ chạy một lần, hãy **cleanup ngay sau lần đầu**
+  (như `-WaitForMarker` không `-Keep`), đừng dựa vào `NumEvents = 1`.
 - `IntervalBetweenEvents` tính bằng milliseconds.
 - Trigger delay dài (300 giây) làm giảm khả năng quan sát động.
 
