@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB30_custom_ns_standardcimv2",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB30",
+  "family": "custom-event-namespace",
+  "description": "Benign network adapter audit querying root\\StandardCimv2 with duplicate 5861 records.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "custom-event-namespace",
+    "duplicate-5861",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

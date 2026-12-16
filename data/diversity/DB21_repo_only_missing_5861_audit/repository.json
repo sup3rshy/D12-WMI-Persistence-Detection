@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Hardware Spec Audit",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 600 WHERE TargetInstance ISA 'Win32_ComputerSystem'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Hardware Spec Log",
+      "namespace": "root\\subscription",
+      "class": "LogFileEventConsumer",
+      "properties": {
+        "LogFilePath": "C:\\ProgramData\\Inventory\\hw.log",
+        "Text": "ComputerSystem change logged"
+      },
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Hardware Spec Audit",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Hardware Spec Log",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

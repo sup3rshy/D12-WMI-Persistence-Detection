@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB29_principal_helpdesk_logfile",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB29",
+  "family": "principal-diversity",
+  "description": "Benign disk audit created by NT230LAB\\helpdesk logging to ProgramData; exercises R05+R09+R13 false-positive boundary.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "principal-diversity",
+    "helpdesk",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

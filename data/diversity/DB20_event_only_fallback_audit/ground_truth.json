@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB20_event_only_fallback_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB20",
+  "family": "event-only",
+  "description": "Event-only fallback: repository lists are empty while 5861 captures benign disk audit activation.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "event-only",
+    "fallback",
+    "eventlog-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

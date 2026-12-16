@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM09_malicious_logfile_logon_staging",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM09",
+  "family": "medium-risk-malicious",
+  "description": "Malicious LogFileEventConsumer (+8) in custom namespace root\\HiddenAudit logging Win32_LogonSession to %APPDATA% (repo-only).",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "medium-risk-consumer",
+    "logfile-consumer",
+    "custom-namespace",
+    "repo-only",
+    "logon-wql"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

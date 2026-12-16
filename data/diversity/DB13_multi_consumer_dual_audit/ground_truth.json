@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB13_multi_consumer_dual_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB13",
+  "family": "multi-consumer-benign",
+  "description": "Multi-consumer filter: one LogicalDisk filter bound to both LogFileEventConsumer and NTEventLogEventConsumer.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "multi-consumer",
+    "structural",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

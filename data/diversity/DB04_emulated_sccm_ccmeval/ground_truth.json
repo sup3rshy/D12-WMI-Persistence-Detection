@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB04_emulated_sccm_ccmeval",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB04",
+  "family": "emulated-sccm",
+  "description": "Emulated (document-derived) SCCM client health evaluation running ccmeval.exe on a daily timer.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "sccm",
+    "commandline-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

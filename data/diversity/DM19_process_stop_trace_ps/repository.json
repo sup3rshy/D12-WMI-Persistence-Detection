@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Process Exit Callback",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM Win32_ProcessStopTrace WHERE ProcessName = 'svchost.exe'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Process Exit Runner",
+      "namespace": "root\\subscription",
+      "class": "CommandLineEventConsumer",
+      "properties": {
+        "CommandLineTemplate": "pwsh.exe -NoP -enc VwByAGkAdABlAC0ATwB1AHQAcAB1AHQAIAAiAE4AVAAyADMAMAAtAEQAMQAyAC0ATQBBAFIASwBFAFIAIgA="
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Process Exit Callback",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Process Exit Runner",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001"
+    }
+  ]
+}

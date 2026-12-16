@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Logon Session Hook",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceOperationEvent WITHIN 3 WHERE TargetInstance ISA 'Win32_LogonSession'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Logon Session Action",
+      "namespace": "root\\subscription",
+      "class": "ActiveScriptEventConsumer",
+      "properties": {
+        "ScriptingEngine": "VBScript",
+        "ScriptText": "Set sh = CreateObject(\"WScript.Shell\")\nsh.Run \"cmd.exe /c echo NT230-D12-MARKER > %TEMP%\\logon.txt\", 0, False\n"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Logon Session Hook",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Logon Session Action",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001"
+    }
+  ]
+}

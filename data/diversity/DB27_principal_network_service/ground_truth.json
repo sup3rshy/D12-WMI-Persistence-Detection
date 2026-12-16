@@ -1,0 +1,19 @@
+{
+  "scenario_id": "DB27_principal_network_service",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB27",
+  "family": "principal-diversity",
+  "description": "Benign network configuration logger created under NT AUTHORITY\\NETWORK SERVICE (S-1-5-20).",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "principal-diversity",
+    "network-service"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

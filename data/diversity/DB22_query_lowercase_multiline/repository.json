@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Volume Free Space Check",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "select  *\n\tfrom  __instancemodificationevent\n\twithin   900\n\twhere  (targetinstance  isa  \"win32_logicaldisk\")",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Volume Free Space EventLog",
+      "namespace": "root\\subscription",
+      "class": "NTEventLogEventConsumer",
+      "properties": {
+        "SourceName": "NT230 Volume Check",
+        "EventType": "4",
+        "Category": "0"
+      },
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Volume Free Space Check",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Volume Free Space EventLog",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

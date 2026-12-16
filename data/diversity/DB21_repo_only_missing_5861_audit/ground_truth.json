@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB21_repo_only_missing_5861_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB21",
+  "family": "repo-only",
+  "description": "Repo-only benign inventory subscription where WMI-Activity 5861 was cleared or not retained.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "repo-only",
+    "missing-5861",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DM22_startup_command_within60",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM22",
+  "family": "wql-startup-command",
+  "description": "Win32_StartupCommand (WITHIN 60) paired with VBScript ADODB.Stream writing marker to %USERPROFILE%.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "startup-wql",
+    "activescript",
+    "within-60"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

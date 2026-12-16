@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB12_emulated_inventory_wmi_ns",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB12",
+  "family": "emulated-monitoring",
+  "description": "Emulated (document-derived) NIC link-state monitor in root\\WMI event namespace.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "monitoring",
+    "root-wmi-namespace"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

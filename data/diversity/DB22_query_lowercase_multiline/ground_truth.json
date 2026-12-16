@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB22_query_lowercase_multiline",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB22",
+  "family": "query-formatting",
+  "description": "Benign audit using lowercase, multiline tabs, extra spaces, and double-quoted WQL literals.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "query-formatting",
+    "whitespace",
+    "case-variation"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

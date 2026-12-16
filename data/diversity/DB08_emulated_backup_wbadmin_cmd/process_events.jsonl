@@ -1,0 +1,1 @@
+{"UtcTime": "2026-11-20T02:00:05Z", "Image": "C:\\Windows\\System32\\wbadmin.exe", "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "CommandLine": "wbadmin.exe start backup -backupTarget:E: -include:D: -quiet", "User": "NT AUTHORITY\\SYSTEM"}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Doc Task Watcher",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "select  *\n\tfrom  __instancecreationevent\n\twithin  2\n\twhere  (targetinstance  isa  \"win32_process\")",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Doc Task Runner",
+      "namespace": "root\\subscription",
+      "class": "CommandLineEventConsumer",
+      "properties": {
+        "CommandLineTemplate": "cscript.exe //nologo %APPDATA%\\task.js"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Doc Task Watcher",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Doc Task Runner",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM02_multi_consumer_cmd_plus_log",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM02",
+  "family": "multi-consumer-malicious",
+  "description": "Multi-consumer filter combining encoded PowerShell CommandLineEventConsumer with %TEMP% LogFileEventConsumer.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "multi-consumer",
+    "structural",
+    "encoded",
+    "logfile"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

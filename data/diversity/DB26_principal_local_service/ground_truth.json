@@ -1,0 +1,19 @@
+{
+  "scenario_id": "DB26_principal_local_service",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB26",
+  "family": "principal-diversity",
+  "description": "Benign audit created under NT AUTHORITY\\LOCAL SERVICE (S-1-5-19) watching Win32_TimeZone.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "principal-diversity",
+    "local-service"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

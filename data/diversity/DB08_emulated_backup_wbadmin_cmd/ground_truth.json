@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DB08_emulated_backup_wbadmin_cmd",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB08",
+  "family": "emulated-backup",
+  "description": "Emulated (document-derived) Windows Server Backup scheduled command via wbadmin.exe with benign WmiPrvSE telemetry.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "backup",
+    "process-telemetry",
+    "commandline-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}

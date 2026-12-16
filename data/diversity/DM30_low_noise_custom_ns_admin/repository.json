@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  },
+  "scope": [
+    "root\\CustomOps"
+  ],
+  "filters": [
+    {
+      "name": "Custom Ops Runner",
+      "namespace": "root\\CustomOps",
+      "event_namespace": "root\\default",
+      "query": "SELECT * FROM __TimerEvent WHERE TimerID = 'CustomOpsTimer'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-32-544",
+      "creator_user": "BUILTIN\\Administrators"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Custom Ops Executable",
+      "namespace": "root\\CustomOps",
+      "class": "CommandLineEventConsumer",
+      "properties": {
+        "ExecutablePath": "C:\\Users\\Public\\runner.exe",
+        "CommandLineTemplate": ""
+      },
+      "creator_sid": "S-1-5-32-544",
+      "creator_user": "BUILTIN\\Administrators"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Custom Ops Runner",
+      "filter_namespace": "root\\CustomOps",
+      "consumer_name": "Custom Ops Executable",
+      "consumer_namespace": "root\\CustomOps",
+      "creator_sid": "S-1-5-32-544"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  },
+  "scope": [
+    "root\\ccm\\Policy"
+  ],
+  "filters": [
+    {
+      "name": "CCM Policy Agent Monitor",
+      "namespace": "root\\ccm\\Policy",
+      "event_namespace": "root\\ccm\\Policy",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 300 WHERE TargetInstance ISA 'CCM_Policy'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "CCM Policy Agent Log",
+      "namespace": "root\\ccm\\Policy",
+      "class": "LogFileEventConsumer",
+      "properties": {
+        "LogFilePath": "C:\\Windows\\CCM\\Logs\\PolicyAgent.log",
+        "Text": "CCM policy revision updated"
+      },
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "CCM Policy Agent Monitor",
+      "filter_namespace": "root\\ccm\\Policy",
+      "consumer_name": "CCM Policy Agent Log",
+      "consumer_namespace": "root\\ccm\\Policy",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

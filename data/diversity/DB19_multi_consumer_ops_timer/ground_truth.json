@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB19_multi_consumer_ops_timer",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB19",
+  "family": "multi-consumer-benign",
+  "description": "Multi-consumer benign timer triggering both LogFileEventConsumer and gpupdate.exe.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "multi-consumer",
+    "structural",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

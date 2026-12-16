@@ -1,10 +1,10 @@
 # 07 - Dataset card
 
 **Tên:** NT230 D12 WMI Event Subscription dataset
-**Phiên bản:** 1.3
-**Ngày:** 2026-12-13
+**Phiên bản:** 1.4
+**Ngày:** 2026-12-16
 **Người tạo:** nhóm đồ án NT230 (DEV Track D12)
-**Loại:** telemetry mô phỏng + baseline thật + 2 lần chạy PoC thật trong VM (lần đầu + reboot)
+**Loại:** telemetry mô phỏng + baseline thật + 2 lần chạy PoC thật trong VM (lần đầu + reboot) + held-out diversity emulated
 **License:** dùng cho học phần NT230; không chứa malware thật
 
 ---
@@ -117,7 +117,36 @@ data/
 
 Phân bố này vẫn nhỏ nhưng đã có đủ benign control và biến thể để đo trade-off.
 Ưu tiên chất lượng, provenance và khả năng tái lập hơn số lượng; bootstrap CI
-trong `reports/validation.json` cho thấy độ bất định còn lớn với N=15.
+trong `reports/validation.json` cho thấy độ bất định còn lớn với N=40.
+
+### 3b. Held-out diversity benchmark (riêng, không sửa primary)
+
+Từ 2026-12-16, repo có thêm **60 scenario held-out** tại `data/diversity/`:
+30 benign / 30 malicious, 38 family, được thiết kế để bù các khoảng trống của
+primary mà không thay đổi 40 scenario, rule, weight hay allow-list:
+
+- 43 scenario vẫn `(1 filter, 1 consumer, 1 binding)`, nhưng có thêm:
+  `(1, 2, 2)` multi-consumer, `(2, 2, 2)` multi-chain, orphan filter/consumer,
+  missing binding, dangling binding và event-only fallback;
+- 11 scenario thiếu 5861 (repo-only), 10 scenario có nhiều 5861, 11 scenario
+  có process telemetry;
+- event namespace ngoài `root\cimv2`/`root\default`; 8 CreatorSID, 8 activation
+  user; 3 host/OS metadata; đủ 5 consumer class, kể cả LogFile/SMTP/NTEventLog
+  trong ngữ cảnh malicious;
+- 9 mẫu pattern SCCM/AV/backup/monitoring là **emulated-from-documentation**,
+  không phải dữ liệu thu thập thật; 48 mẫu còn lại là simulated-diversity.
+
+Kết quả baseline (không tune):
+
+| Operating point | TP | FP | TN | FN | Precision | Recall | F1 | FPR |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Strict ≥ 60 | 28 | 0 | 30 | 2 | 1.000 | 0.933 | 0.966 | 0.000 |
+| Triage ≥ 40 | 30 | 1 | 29 | 0 | 0.968 | 1.000 | 0.984 | 0.033 |
+
+Chi tiết và cách chạy: [`docs/10-diversity-benchmark.md`](10-diversity-benchmark.md),
+[`reports/diversity/summary.md`](../reports/diversity/summary.md). Bộ này không
+nằm trong `data/checksums.txt` để giữ hợp đồng checksum primary; tính tái lập
+được kiểm tra bởi `tests/test_diversity.py`.
 
 ---
 
@@ -204,19 +233,24 @@ chỉ cover telemetry của dataset + live snapshot và được kiểm tra bở
 3. **Nhãn do nhóm tạo:** không có chuyên gia độc lập, không có inter-rater agreement.
 4. **Không có temporal split:** tất cả dùng để evaluate, không có train/test riêng.
 5. **Mô phỏng:** hành vi thật của attacker có thể khác (random name, MOF, xóa dấu vết).
-6. **Negative đã đa dạng hơn nhưng vẫn hạn chế:** 16 benign, nhưng B2-B16 vẫn do
-   nhóm thiết kế, chưa có subscription thật của SCCM/AV/monitoring agent.
+6. **Negative đã đa dạng hơn nhưng vẫn hạn chế:** primary 16 benign vẫn do nhóm
+   thiết kế, chưa có subscription thật của SCCM/AV/monitoring agent. Held-out set
+   đã thêm pattern emulated SCCM/AV/backup/monitoring, nhưng đây vẫn là mô phỏng
+   tài liệu, không phải dữ liệu thu thập thật.
 7. **5861 format:** phụ thuộc phiên bản Windows; cần test thêm trên Windows Server.
 
 ---
 
 ## 8. Hướng mở rộng
 
-- Thêm benign từ SCCM, monitoring agent, backup agent thật.
+- Thêm benign **thật** từ SCCM, monitoring agent, backup agent (held-out hiện có
+  pattern emulated, chưa phải thu thập thật).
 - Chạy `mofcomp` thật thay vì mô phỏng M7; thêm namespace ngẫu nhiên và
   `SMTPEventConsumer` bị lạm dụng.
 - Sinh thêm biến thể bằng parameter sweep (tên/path/SID/timer) và giữ một tập
-  held-out riêng để đo generalization thay vì tune weight.
-- Thu thập trên Windows 10/11/Server 2019/2022.
+  held-out riêng để đo generalization thay vì tune weight (đã có bước đầu với
+  `data/diversity/`).
+- Thu thập trên Windows 10/11/Server 2019/2022; held-out hiện chỉ có metadata
+  host/OS, chưa có dữ liệu thật từ các bản Windows đó.
 - Thêm temporal split và drift analysis.
 - Ký số/checksum cho từng file và publish kèm data card.

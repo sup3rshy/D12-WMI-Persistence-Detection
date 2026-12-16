@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB24_process_telemetry_benign_child",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB24",
+  "family": "process-telemetry-benign",
+  "description": "Benign robocopy backup with WmiPrvSE.exe spawning robocopy.exe; R14 must ignore benign child process.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "process-telemetry",
+    "hard-negative",
+    "commandline-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

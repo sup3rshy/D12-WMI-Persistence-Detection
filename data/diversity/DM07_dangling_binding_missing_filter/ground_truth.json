@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM07_dangling_binding_missing_filter",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM07",
+  "family": "dangling-binding-malicious",
+  "description": "Dangling __FilterToConsumerBinding pointing to a missing filter and an existing certutil CommandLineEventConsumer.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "dangling-binding",
+    "structural",
+    "certutil",
+    "network",
+    "repo-only"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

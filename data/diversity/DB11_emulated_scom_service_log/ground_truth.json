@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DB11_emulated_scom_service_log",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB11",
+  "family": "emulated-monitoring",
+  "description": "Emulated (document-derived) monitoring service account (svc_monitoring) logging Win32_Service state.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "monitoring",
+    "hard-negative",
+    "non-system-principal"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "StandardCimv2 NetAdapter Audit",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\StandardCimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 300 WHERE TargetInstance ISA 'MSFT_NetAdapter'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "NetAdapter EventLog",
+      "namespace": "root\\subscription",
+      "class": "NTEventLogEventConsumer",
+      "properties": {
+        "SourceName": "NT230 NetAdapter Audit",
+        "EventType": "4",
+        "Category": "0"
+      },
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "StandardCimv2 NetAdapter Audit",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "NetAdapter EventLog",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

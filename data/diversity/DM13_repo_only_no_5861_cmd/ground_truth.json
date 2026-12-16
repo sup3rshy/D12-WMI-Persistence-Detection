@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM13_repo_only_no_5861_cmd",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM13",
+  "family": "repo-only",
+  "description": "Repo-only malicious subscription (missing 5861): Service WQL triggers wscript.exe in %LOCALAPPDATA%.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "repo-only",
+    "missing-5861",
+    "wscript",
+    "service-wql"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

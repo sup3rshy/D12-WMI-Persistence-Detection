@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Helpdesk Disk Probe",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 900 WHERE TargetInstance ISA 'Win32_LogicalDisk'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1002",
+      "creator_user": "NT230LAB\\helpdesk"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Helpdesk Disk Log",
+      "namespace": "root\\subscription",
+      "class": "LogFileEventConsumer",
+      "properties": {
+        "LogFilePath": "C:\\ProgramData\\Helpdesk\\disk-probe.log",
+        "Text": "Disk probe entry"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1002",
+      "creator_user": "NT230LAB\\helpdesk"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Helpdesk Disk Probe",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Helpdesk Disk Log",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1002"
+    }
+  ]
+}

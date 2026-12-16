@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB03_builtin_scm_repo_only",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB03",
+  "family": "repo-only",
+  "description": "Built-in SCM Event Log subscription present in repository with missing 5861 log (log rollover).",
+  "provenance": "normalized-baseline",
+  "tags": [
+    "allowlist",
+    "repo-only",
+    "missing-5861"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

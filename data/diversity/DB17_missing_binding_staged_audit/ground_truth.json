@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB17_missing_binding_staged_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB17",
+  "family": "missing-binding-benign",
+  "description": "Staged benign filter and NTEventLogEventConsumer with missing __FilterToConsumerBinding.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "missing-binding",
+    "structural",
+    "repo-only"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

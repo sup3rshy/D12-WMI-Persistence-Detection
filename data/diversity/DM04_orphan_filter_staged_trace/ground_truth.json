@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM04_orphan_filter_staged_trace",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM04",
+  "family": "orphan-filter-malicious",
+  "description": "Orphan malicious Win32_ProcessStartTrace filter staged in custom namespace root\\Staging without consumer/binding.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "orphan-filter",
+    "structural",
+    "custom-namespace",
+    "process-trace",
+    "repo-only"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

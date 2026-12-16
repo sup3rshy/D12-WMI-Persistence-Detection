@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM23_casing_env_comspec_lolbin",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM23",
+  "family": "casing-env-lolbin",
+  "description": "Mixed-case LOLBin and %ComSpec% expansion invoking PoWeRsHeLl.ExE with FromBase64String and process telemetry.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "casing-variant",
+    "env-var",
+    "lolbin",
+    "encoded",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

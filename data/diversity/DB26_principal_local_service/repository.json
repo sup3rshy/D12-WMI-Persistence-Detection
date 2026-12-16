@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Time Configuration Audit",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 600 WHERE TargetInstance ISA 'Win32_TimeZone'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-19",
+      "creator_user": "NT AUTHORITY\\LOCAL SERVICE"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Time Configuration EventLog",
+      "namespace": "root\\subscription",
+      "class": "NTEventLogEventConsumer",
+      "properties": {
+        "SourceName": "NT230 Time Audit",
+        "EventType": "4",
+        "Category": "0"
+      },
+      "creator_sid": "S-1-5-19",
+      "creator_user": "NT AUTHORITY\\LOCAL SERVICE"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Time Configuration Audit",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Time Configuration EventLog",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-19"
+    }
+  ]
+}

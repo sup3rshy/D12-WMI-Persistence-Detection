@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB14_multi_chain_benign_pair",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB14",
+  "family": "multi-chain-benign",
+  "description": "Multi-chain bundle with two independent benign subscriptions (allowlisted SCM + capacity SMTP mailer).",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "multi-chain",
+    "structural",
+    "allowlist"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}

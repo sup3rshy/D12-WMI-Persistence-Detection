@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DM06_missing_binding_unlinked_pair",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM06",
+  "family": "missing-binding-malicious",
+  "description": "Malicious filter and ActiveScriptEventConsumer with missing binding in repository (deleted after 5861 activation).",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "missing-binding",
+    "structural",
+    "activescript"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

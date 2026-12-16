@@ -1,0 +1,1320 @@
+{
+  "schema_version": "1.0",
+  "generated_by": "simulator.diversity_scenarios",
+  "held_out": true,
+  "scenarios": 60,
+  "benign": 30,
+  "malicious": 30,
+  "families": [
+    "activescript-obfuscated",
+    "activescript-variant",
+    "allowlist-casing",
+    "casing-env-lolbin",
+    "custom-event-namespace",
+    "dangling-binding-benign",
+    "dangling-binding-malicious",
+    "duplicate-5861",
+    "emulated-av",
+    "emulated-backup",
+    "emulated-monitoring",
+    "emulated-sccm",
+    "env-var-principal",
+    "event-only",
+    "executable-path-variant",
+    "lolbin-network",
+    "low-noise-evasion",
+    "medium-risk-malicious",
+    "missing-binding-benign",
+    "missing-binding-malicious",
+    "multi-chain-benign",
+    "multi-chain-mixed",
+    "multi-consumer-benign",
+    "multi-consumer-malicious",
+    "network-principal",
+    "orphan-consumer-benign",
+    "orphan-consumer-malicious",
+    "orphan-filter-benign",
+    "orphan-filter-malicious",
+    "principal-diversity",
+    "process-telemetry-benign",
+    "query-formatting",
+    "repo-only",
+    "wql-group-within",
+    "wql-logon-session",
+    "wql-process-stop-trace",
+    "wql-registry-value",
+    "wql-startup-command"
+  ],
+  "variants": [
+    "DM01",
+    "DM02",
+    "DM03",
+    "DM04",
+    "DM05",
+    "DM06",
+    "DM07",
+    "DM08",
+    "DM09",
+    "DM10",
+    "DM11",
+    "DM12",
+    "DM13",
+    "DM14",
+    "DM15",
+    "DM16",
+    "DM17",
+    "DM18",
+    "DM19",
+    "DM20",
+    "DM21",
+    "DM22",
+    "DM23",
+    "DM24",
+    "DM25",
+    "DM26",
+    "DM27",
+    "DM28",
+    "DM29",
+    "DM30"
+  ],
+  "items": [
+    {
+      "scenario_id": "DB01_builtin_scm_uppercase_query",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB01",
+      "family": "allowlist-casing",
+      "description": "Built-in SCM Event Log subscription with uppercase WQL query; tests case-insensitive allowlist matching.",
+      "provenance": "normalized-baseline",
+      "tags": [
+        "allowlist",
+        "query-formatting",
+        "baseline"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB02_builtin_scm_duplicate_5861",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB02",
+      "family": "duplicate-5861",
+      "description": "Built-in SCM Event Log subscription with 3 duplicate 5861 activation records across service restarts.",
+      "provenance": "normalized-baseline",
+      "tags": [
+        "allowlist",
+        "duplicate-5861",
+        "baseline"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB03_builtin_scm_repo_only",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB03",
+      "family": "repo-only",
+      "description": "Built-in SCM Event Log subscription present in repository with missing 5861 log (log rollover).",
+      "provenance": "normalized-baseline",
+      "tags": [
+        "allowlist",
+        "repo-only",
+        "missing-5861"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB04_emulated_sccm_ccmeval",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB04",
+      "family": "emulated-sccm",
+      "description": "Emulated (document-derived) SCCM client health evaluation running ccmeval.exe on a daily timer.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "sccm",
+        "commandline-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB05_emulated_sccm_policy_ns",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB05",
+      "family": "emulated-sccm",
+      "description": "Emulated (document-derived) ConfigMgr policy monitor stored in root\\ccm\\Policy using LogFileEventConsumer.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "sccm",
+        "custom-namespace"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB06_emulated_defender_av_health",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB06",
+      "family": "emulated-av",
+      "description": "Emulated (document-derived) Windows Defender AV status audit querying root\\Microsoft\\Windows\\Defender.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "av",
+        "custom-event-namespace"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB07_emulated_av_quarantine_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB07",
+      "family": "emulated-av",
+      "description": "Emulated (document-derived) AV service state audit logging to ProgramData\\SecurityOps.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "av",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB08_emulated_backup_wbadmin_cmd",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB08",
+      "family": "emulated-backup",
+      "description": "Emulated (document-derived) Windows Server Backup scheduled command via wbadmin.exe with benign WmiPrvSE telemetry.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "backup",
+        "process-telemetry",
+        "commandline-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB09_emulated_backup_vss_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB09",
+      "family": "emulated-backup",
+      "description": "Emulated (document-derived) Volume Shadow Copy backup completion audit via NTEventLogEventConsumer.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "backup",
+        "eventlog-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB10_emulated_scom_perf_monitor",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB10",
+      "family": "emulated-monitoring",
+      "description": "Emulated (document-derived) SCOM-style CPU threshold mailer under NETWORK SERVICE.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "monitoring",
+        "smtp-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB11_emulated_scom_service_log",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB11",
+      "family": "emulated-monitoring",
+      "description": "Emulated (document-derived) monitoring service account (svc_monitoring) logging Win32_Service state.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "monitoring",
+        "hard-negative",
+        "non-system-principal"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB12_emulated_inventory_wmi_ns",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB12",
+      "family": "emulated-monitoring",
+      "description": "Emulated (document-derived) NIC link-state monitor in root\\WMI event namespace.",
+      "provenance": "emulated-from-documentation",
+      "tags": [
+        "emulated-pattern",
+        "doc-derived",
+        "monitoring",
+        "root-wmi-namespace"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB13_multi_consumer_dual_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB13",
+      "family": "multi-consumer-benign",
+      "description": "Multi-consumer filter: one LogicalDisk filter bound to both LogFileEventConsumer and NTEventLogEventConsumer.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "multi-consumer",
+        "structural",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB14_multi_chain_benign_pair",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB14",
+      "family": "multi-chain-benign",
+      "description": "Multi-chain bundle with two independent benign subscriptions (allowlisted SCM + capacity SMTP mailer).",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "multi-chain",
+        "structural",
+        "allowlist"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB15_orphan_filter_decommissioned",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB15",
+      "family": "orphan-filter-benign",
+      "description": "Leftover decommissioned benign LogicalDisk filter with no consumer or binding.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "orphan-filter",
+        "structural",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB16_orphan_consumer_decommissioned",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB16",
+      "family": "orphan-consumer-benign",
+      "description": "Leftover decommissioned benign LogFileEventConsumer with no filter or binding.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "orphan-consumer",
+        "structural",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB17_missing_binding_staged_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB17",
+      "family": "missing-binding-benign",
+      "description": "Staged benign filter and NTEventLogEventConsumer with missing __FilterToConsumerBinding.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "missing-binding",
+        "structural",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB18_dangling_binding_missing_consumer",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB18",
+      "family": "dangling-binding-benign",
+      "description": "Dangling binding left after administrator deleted the target LogFileEventConsumer.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "dangling-binding",
+        "structural",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB19_multi_consumer_ops_timer",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB19",
+      "family": "multi-consumer-benign",
+      "description": "Multi-consumer benign timer triggering both LogFileEventConsumer and gpupdate.exe.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "multi-consumer",
+        "structural",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB20_event_only_fallback_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB20",
+      "family": "event-only",
+      "description": "Event-only fallback: repository lists are empty while 5861 captures benign disk audit activation.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "event-only",
+        "fallback",
+        "eventlog-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB21_repo_only_missing_5861_audit",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB21",
+      "family": "repo-only",
+      "description": "Repo-only benign inventory subscription where WMI-Activity 5861 was cleared or not retained.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "repo-only",
+        "missing-5861",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB22_query_lowercase_multiline",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB22",
+      "family": "query-formatting",
+      "description": "Benign audit using lowercase, multiline tabs, extra spaces, and double-quoted WQL literals.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "query-formatting",
+        "whitespace",
+        "case-variation"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB23_query_group_within",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB23",
+      "family": "wql-group-within",
+      "description": "Benign print-spooler aggregation using WQL GROUP WITHIN 600 clause.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "wql-variant",
+        "group-within",
+        "logfile-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB24_process_telemetry_benign_child",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB24",
+      "family": "process-telemetry-benign",
+      "description": "Benign robocopy backup with WmiPrvSE.exe spawning robocopy.exe; R14 must ignore benign child process.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "process-telemetry",
+        "hard-negative",
+        "commandline-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB25_process_telemetry_unrelated_noise",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB25",
+      "family": "process-telemetry-benign",
+      "description": "Benign subscription paired with unrelated explorer.exe -> cmd.exe background process noise in process_events.jsonl.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "process-telemetry",
+        "noise-filtering"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB26_principal_local_service",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB26",
+      "family": "principal-diversity",
+      "description": "Benign audit created under NT AUTHORITY\\LOCAL SERVICE (S-1-5-19) watching Win32_TimeZone.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "principal-diversity",
+        "local-service"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB27_principal_network_service",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB27",
+      "family": "principal-diversity",
+      "description": "Benign network configuration logger created under NT AUTHORITY\\NETWORK SERVICE (S-1-5-20).",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "principal-diversity",
+        "network-service"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB28_principal_admins_wql_service",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB28",
+      "family": "principal-diversity",
+      "description": "Benign service audit registered by BUILTIN\\Administrators (S-1-5-32-544) and activated under SYSTEM.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "principal-diversity",
+        "admins",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB29_principal_helpdesk_logfile",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB29",
+      "family": "principal-diversity",
+      "description": "Benign disk audit created by NT230LAB\\helpdesk logging to ProgramData; exercises R05+R09+R13 false-positive boundary.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "principal-diversity",
+        "helpdesk",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DB30_custom_ns_standardcimv2",
+      "label": 0,
+      "category": "benign",
+      "variant": "DB30",
+      "family": "custom-event-namespace",
+      "description": "Benign network adapter audit querying root\\StandardCimv2 with duplicate 5861 records.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "custom-event-namespace",
+        "duplicate-5861",
+        "hard-negative"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM01_multi_consumer_dual_exec",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM01",
+      "family": "multi-consumer-malicious",
+      "description": "Multi-consumer filter: one process-creation filter bound to both CommandLineEventConsumer and ActiveScriptEventConsumer.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "multi-consumer",
+        "structural",
+        "rundll32",
+        "activescript",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM02_multi_consumer_cmd_plus_log",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM02",
+      "family": "multi-consumer-malicious",
+      "description": "Multi-consumer filter combining encoded PowerShell CommandLineEventConsumer with %TEMP% LogFileEventConsumer.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "multi-consumer",
+        "structural",
+        "encoded",
+        "logfile"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM03_multi_chain_mixed_bundle",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM03",
+      "family": "multi-chain-mixed",
+      "description": "Multi-chain bundle mixing an allowlisted benign SCM subscription with a malicious mshta TEST-NET-2 subscription.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "multi-chain",
+        "structural",
+        "mshta",
+        "network",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM04_orphan_filter_staged_trace",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM04",
+      "family": "orphan-filter-malicious",
+      "description": "Orphan malicious Win32_ProcessStartTrace filter staged in custom namespace root\\Staging without consumer/binding.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "orphan-filter",
+        "structural",
+        "custom-namespace",
+        "process-trace",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM05_orphan_consumer_staged_cmd",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM05",
+      "family": "orphan-consumer-malicious",
+      "description": "Orphan malicious CommandLineEventConsumer carrying encoded PowerShell without filter or binding.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "orphan-consumer",
+        "structural",
+        "encoded",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM06_missing_binding_unlinked_pair",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM06",
+      "family": "missing-binding-malicious",
+      "description": "Malicious filter and ActiveScriptEventConsumer with missing binding in repository (deleted after 5861 activation).",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "missing-binding",
+        "structural",
+        "activescript"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM07_dangling_binding_missing_filter",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM07",
+      "family": "dangling-binding-malicious",
+      "description": "Dangling __FilterToConsumerBinding pointing to a missing filter and an existing certutil CommandLineEventConsumer.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "dangling-binding",
+        "structural",
+        "certutil",
+        "network",
+        "repo-only"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM08_malicious_logfile_proc_recon",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM08",
+      "family": "medium-risk-malicious",
+      "description": "Malicious LogFileEventConsumer (+8) masquerading as telemetry and dumping Win32_Process command lines to C:\\Users\\Public.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "medium-risk-consumer",
+        "logfile-consumer",
+        "masquerade",
+        "recon"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM09_malicious_logfile_logon_staging",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM09",
+      "family": "medium-risk-malicious",
+      "description": "Malicious LogFileEventConsumer (+8) in custom namespace root\\HiddenAudit logging Win32_LogonSession to %APPDATA% (repo-only).",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "medium-risk-consumer",
+        "logfile-consumer",
+        "custom-namespace",
+        "repo-only",
+        "logon-wql"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM10_malicious_smtp_exfil_logon",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM10",
+      "family": "medium-risk-malicious",
+      "description": "Malicious SMTPEventConsumer (+10) triggered on Win32_LogonSession (WITHIN 2) with TEST-NET-2 exfiltration URI in body.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "medium-risk-consumer",
+        "smtp-consumer",
+        "network",
+        "logon-wql"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM11_malicious_smtp_proc_beacon",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM11",
+      "family": "medium-risk-malicious",
+      "description": "Malicious SMTPEventConsumer (+10) in root\\Exfil triggered by Win32_ProcessStartTrace with Invoke-WebRequest indicator.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "medium-risk-consumer",
+        "smtp-consumer",
+        "custom-namespace",
+        "network",
+        "process-trace"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM12_malicious_nteventlog_spoof",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM12",
+      "family": "medium-risk-malicious",
+      "description": "Malicious NTEventLogEventConsumer (+5) masquerading as Service Control Manager on RegistryKeyChangeEvent.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "medium-risk-consumer",
+        "eventlog-consumer",
+        "masquerade",
+        "registry-wql"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM13_repo_only_no_5861_cmd",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM13",
+      "family": "repo-only",
+      "description": "Repo-only malicious subscription (missing 5861): Service WQL triggers wscript.exe in %LOCALAPPDATA%.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "repo-only",
+        "missing-5861",
+        "wscript",
+        "service-wql"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM14_event_only_fallback_jscript",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM14",
+      "family": "event-only",
+      "description": "Event-only fallback: repository empty, 5861 preserves JScript ActiveScriptEventConsumer with MSXML2.XMLHTTP.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "event-only",
+        "fallback",
+        "activescript",
+        "network"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM15_event_only_fallback_cmd_system",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM15",
+      "family": "event-only",
+      "description": "Event-only fallback: CreatorSID=SYSTEM in 5861 body while activation User=student; bitsadmin transfer to %TEMP%.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "event-only",
+        "fallback",
+        "bitsadmin",
+        "network",
+        "principal-mismatch"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM16_duplicate_5861_mixed_users",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM16",
+      "family": "duplicate-5861",
+      "description": "Duplicate 5861 activation records (4 activations alternating SYSTEM and student) for rundll32 %APPDATA% consumer.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "duplicate-5861",
+        "rundll32",
+        "principal-mismatch"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM17_reg_value_change_cmd",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM17",
+      "family": "wql-registry-value",
+      "description": "RegistryValueChangeEvent trigger on Run key writing marker to %LOCALAPPDATA%.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "registry-wql",
+        "commandline-consumer"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM18_instance_operation_logon",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM18",
+      "family": "wql-logon-session",
+      "description": "__InstanceOperationEvent (WITHIN 3) on Win32_LogonSession triggering inline VBScript WScript.Shell.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "logon-wql",
+        "activescript",
+        "within-3"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM19_process_stop_trace_ps",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM19",
+      "family": "wql-process-stop-trace",
+      "description": "Win32_ProcessStopTrace (no WITHIN) launching pwsh.exe -enc with matching WmiPrvSE process telemetry.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "process-trace",
+        "pwsh",
+        "encoded",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM20_custom_event_ns_defender",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM20",
+      "family": "custom-event-namespace",
+      "description": "Dual custom namespaces: filter stored in root\\HiddenPersist watching event_namespace root\\Microsoft\\Windows\\Defender.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "custom-event-namespace",
+        "custom-namespace",
+        "regsvr32"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM21_query_case_whitespace_obf",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM21",
+      "family": "query-formatting",
+      "description": "Obfuscated lowercase/multiline/tabbed/double-quoted WQL query triggering cscript.exe in %APPDATA%.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "query-formatting",
+        "whitespace",
+        "case-variation",
+        "cscript"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM22_startup_command_within60",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM22",
+      "family": "wql-startup-command",
+      "description": "Win32_StartupCommand (WITHIN 60) paired with VBScript ADODB.Stream writing marker to %USERPROFILE%.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "startup-wql",
+        "activescript",
+        "within-60"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM23_casing_env_comspec_lolbin",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM23",
+      "family": "casing-env-lolbin",
+      "description": "Mixed-case LOLBin and %ComSpec% expansion invoking PoWeRsHeLl.ExE with FromBase64String and process telemetry.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "casing-variant",
+        "env-var",
+        "lolbin",
+        "encoded",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM24_sysroot_pwsh_frombase64",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM24",
+      "family": "env-var-principal",
+      "description": "Full %SystemRoot% path to powershell.exe with FromBase64String under Domain Admin SID and process telemetry.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "env-var",
+        "encoded",
+        "principal-diversity",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-SRV",
+        "os": "Windows Server 2022 (20348)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM25_curl_testnet_quoted_path",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM25",
+      "family": "lolbin-network",
+      "description": "Timer triggering curl.exe to TEST-NET-2 with quoted %LOCALAPPDATA% path and WmiPrvSE child telemetry.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "curl",
+        "network",
+        "env-var",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM26_invoke_restmethod_admins",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM26",
+      "family": "network-principal",
+      "description": "Invoke-RestMethod TEST-NET-2 call on Win32_Service modification created under BUILTIN\\Administrators with process telemetry.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "network",
+        "principal-diversity",
+        "service-wql",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM27_activescript_shell_app",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM27",
+      "family": "activescript-variant",
+      "description": "ActiveScriptEventConsumer using Shell.Application and FileSystemObject under helpdesk principal.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "activescript",
+        "principal-diversity",
+        "user-writable"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM28_activescript_jscript_iex_char",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM28",
+      "family": "activescript-obfuscated",
+      "description": "JScript ActiveScriptEventConsumer with CreatorSID=SYSTEM launching obfuscated [char[]]|iex marker command (student activation).",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "activescript",
+        "obfuscation",
+        "principal-mismatch",
+        "process-telemetry"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM29_low_noise_system_windir_temp",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM29",
+      "family": "low-noise-evasion",
+      "description": "Low-noise evasion: SYSTEM principal, neutral names, %WINDIR%\\Temp env-var path, no process telemetry.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "evasion",
+        "low-noise",
+        "env-var",
+        "telemetry-gap"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W10",
+        "os": "Windows 10 22H2 (19045)",
+        "vm": true
+      }
+    },
+    {
+      "scenario_id": "DM30_low_noise_custom_ns_admin",
+      "label": 1,
+      "category": "malicious",
+      "variant": "DM30",
+      "family": "executable-path-variant",
+      "description": "Custom namespace root\\CustomOps with ExecutablePath set to C:\\Users\\Public\\runner.exe (empty CommandLineTemplate) and duplicate 5861.",
+      "provenance": "simulated-diversity",
+      "tags": [
+        "custom-namespace",
+        "executable-path",
+        "duplicate-5861",
+        "principal-diversity"
+      ],
+      "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+      "host": {
+        "hostname": "NT230-LAB-W11",
+        "os": "Windows 11 23H2 (22631)",
+        "vm": true
+      }
+    }
+  ]
+}

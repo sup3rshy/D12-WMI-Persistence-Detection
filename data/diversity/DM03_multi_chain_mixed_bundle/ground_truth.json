@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM03_multi_chain_mixed_bundle",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM03",
+  "family": "multi-chain-mixed",
+  "description": "Multi-chain bundle mixing an allowlisted benign SCM subscription with a malicious mshta TEST-NET-2 subscription.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "multi-chain",
+    "structural",
+    "mshta",
+    "network",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

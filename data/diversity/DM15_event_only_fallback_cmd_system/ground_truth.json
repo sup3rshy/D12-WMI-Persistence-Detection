@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM15_event_only_fallback_cmd_system",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM15",
+  "family": "event-only",
+  "description": "Event-only fallback: CreatorSID=SYSTEM in 5861 body while activation User=student; bitsadmin transfer to %TEMP%.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "event-only",
+    "fallback",
+    "bitsadmin",
+    "network",
+    "principal-mismatch"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

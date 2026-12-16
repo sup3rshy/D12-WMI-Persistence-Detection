@@ -1,0 +1,19 @@
+{
+  "scenario_id": "DB25_process_telemetry_unrelated_noise",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB25",
+  "family": "process-telemetry-benign",
+  "description": "Benign subscription paired with unrelated explorer.exe -> cmd.exe background process noise in process_events.jsonl.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "process-telemetry",
+    "noise-filtering"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

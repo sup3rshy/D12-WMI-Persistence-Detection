@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB06_emulated_defender_av_health",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB06",
+  "family": "emulated-av",
+  "description": "Emulated (document-derived) Windows Defender AV status audit querying root\\Microsoft\\Windows\\Defender.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "av",
+    "custom-event-namespace"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

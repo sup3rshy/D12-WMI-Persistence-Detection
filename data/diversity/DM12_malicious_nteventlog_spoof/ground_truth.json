@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM12_malicious_nteventlog_spoof",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM12",
+  "family": "medium-risk-malicious",
+  "description": "Malicious NTEventLogEventConsumer (+5) masquerading as Service Control Manager on RegistryKeyChangeEvent.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "medium-risk-consumer",
+    "eventlog-consumer",
+    "masquerade",
+    "registry-wql"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

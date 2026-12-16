@@ -86,9 +86,20 @@ def generate(out: Path) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=Path("data/scenarios"))
+    parser.add_argument(
+        "--suite",
+        choices=["primary", "diversity"],
+        default="primary",
+        help="dataset suite to generate (default: primary)",
+    )
+    parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
-    generate(args.out)
+    if args.suite == "diversity":
+        from .diversity_scenarios import generate_diversity
+
+        generate_diversity(args.out or Path("data/diversity"))
+    else:
+        generate(args.out or Path("data/scenarios"))
     return 0
 
 

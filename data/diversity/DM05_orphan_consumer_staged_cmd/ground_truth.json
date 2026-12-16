@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM05_orphan_consumer_staged_cmd",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM05",
+  "family": "orphan-consumer-malicious",
+  "description": "Orphan malicious CommandLineEventConsumer carrying encoded PowerShell without filter or binding.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "orphan-consumer",
+    "structural",
+    "encoded",
+    "repo-only"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\HiddenPersist"
+  ],
+  "filters": [
+    {
+      "name": "Defender Threat Callback",
+      "namespace": "root\\HiddenPersist",
+      "event_namespace": "root\\Microsoft\\Windows\\Defender",
+      "query": "SELECT * FROM __InstanceCreationEvent WITHIN 5 WHERE TargetInstance ISA 'Win32_Process'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Defender Threat Handler",
+      "namespace": "root\\HiddenPersist",
+      "class": "CommandLineEventConsumer",
+      "properties": {
+        "CommandLineTemplate": "regsvr32.exe /s /n /u %PUBLIC%\\mod.dll"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001",
+      "creator_user": "NT230LAB\\student"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Defender Threat Callback",
+      "filter_namespace": "root\\HiddenPersist",
+      "consumer_name": "Defender Threat Handler",
+      "consumer_namespace": "root\\HiddenPersist",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1001"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "scenario_id": "DM11_malicious_smtp_proc_beacon",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM11",
+  "family": "medium-risk-malicious",
+  "description": "Malicious SMTPEventConsumer (+10) in root\\Exfil triggered by Win32_ProcessStartTrace with Invoke-WebRequest indicator.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "medium-risk-consumer",
+    "smtp-consumer",
+    "custom-namespace",
+    "network",
+    "process-trace"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

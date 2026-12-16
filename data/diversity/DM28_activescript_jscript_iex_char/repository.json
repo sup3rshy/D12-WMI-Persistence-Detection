@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Runtime Script Bridge",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceCreationEvent WITHIN 5 WHERE TargetInstance ISA 'Win32_Process' AND TargetInstance.Name = 'notepad.exe'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Runtime Script Action",
+      "namespace": "root\\subscription",
+      "class": "ActiveScriptEventConsumer",
+      "properties": {
+        "ScriptingEngine": "JScript",
+        "ScriptText": "var sh = new ActiveXObject(\"WScript.Shell\");\nsh.Run(\"powershell.exe -NoP -c \\\"([char[]](78,84,50,51,48) -join '') | iex\\\"\", 0, false);\n"
+      },
+      "creator_sid": "S-1-5-18",
+      "creator_user": "NT AUTHORITY\\SYSTEM"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Runtime Script Bridge",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Runtime Script Action",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-18"
+    }
+  ]
+}

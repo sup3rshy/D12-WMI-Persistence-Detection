@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Admin Service Audit",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 120 WHERE TargetInstance ISA 'Win32_Service'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-32-544",
+      "creator_user": "BUILTIN\\Administrators"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Admin Service EventLog",
+      "namespace": "root\\subscription",
+      "class": "NTEventLogEventConsumer",
+      "properties": {
+        "SourceName": "NT230 Admin Service Audit",
+        "EventType": "4",
+        "Category": "0"
+      },
+      "creator_sid": "S-1-5-32-544",
+      "creator_user": "BUILTIN\\Administrators"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Admin Service Audit",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Admin Service EventLog",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-32-544"
+    }
+  ]
+}

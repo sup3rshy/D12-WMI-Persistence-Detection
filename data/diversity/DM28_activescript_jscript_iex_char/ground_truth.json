@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM28_activescript_jscript_iex_char",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM28",
+  "family": "activescript-obfuscated",
+  "description": "JScript ActiveScriptEventConsumer with CreatorSID=SYSTEM launching obfuscated [char[]]|iex marker command (student activation).",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "activescript",
+    "obfuscation",
+    "principal-mismatch",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

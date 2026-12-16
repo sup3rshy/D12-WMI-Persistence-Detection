@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM21_query_case_whitespace_obf",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM21",
+  "family": "query-formatting",
+  "description": "Obfuscated lowercase/multiline/tabbed/double-quoted WQL query triggering cscript.exe in %APPDATA%.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "query-formatting",
+    "whitespace",
+    "case-variation",
+    "cscript"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

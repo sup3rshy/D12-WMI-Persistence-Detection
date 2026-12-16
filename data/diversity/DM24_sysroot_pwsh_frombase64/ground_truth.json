@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM24_sysroot_pwsh_frombase64",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM24",
+  "family": "env-var-principal",
+  "description": "Full %SystemRoot% path to powershell.exe with FromBase64String under Domain Admin SID and process telemetry.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "env-var",
+    "encoded",
+    "principal-diversity",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}

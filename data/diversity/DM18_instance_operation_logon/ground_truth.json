@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DM18_instance_operation_logon",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM18",
+  "family": "wql-logon-session",
+  "description": "__InstanceOperationEvent (WITHIN 3) on Win32_LogonSession triggering inline VBScript WScript.Shell.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "logon-wql",
+    "activescript",
+    "within-3"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

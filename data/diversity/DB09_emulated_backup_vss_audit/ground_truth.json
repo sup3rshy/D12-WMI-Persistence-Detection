@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB09_emulated_backup_vss_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB09",
+  "family": "emulated-backup",
+  "description": "Emulated (document-derived) Volume Shadow Copy backup completion audit via NTEventLogEventConsumer.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "backup",
+    "eventlog-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}

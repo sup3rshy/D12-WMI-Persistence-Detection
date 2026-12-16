@@ -1,0 +1,1 @@
+{"UtcTime": "2026-11-20T09:01:00Z", "Image": "C:\\Windows\\System32\\robocopy.exe", "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "CommandLine": "robocopy.exe \"D:\\Archive\" \"E:\\Mirror\" /E /R:1 /W:2", "User": "NT AUTHORITY\\SYSTEM"}

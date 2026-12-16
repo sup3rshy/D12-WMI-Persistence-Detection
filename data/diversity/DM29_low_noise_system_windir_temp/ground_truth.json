@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM29_low_noise_system_windir_temp",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM29",
+  "family": "low-noise-evasion",
+  "description": "Low-noise evasion: SYSTEM principal, neutral names, %WINDIR%\\Temp env-var path, no process telemetry.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "evasion",
+    "low-noise",
+    "env-var",
+    "telemetry-gap"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

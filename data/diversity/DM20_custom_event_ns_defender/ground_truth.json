@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DM20_custom_event_ns_defender",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM20",
+  "family": "custom-event-namespace",
+  "description": "Dual custom namespaces: filter stored in root\\HiddenPersist watching event_namespace root\\Microsoft\\Windows\\Defender.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "custom-event-namespace",
+    "custom-namespace",
+    "regsvr32"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

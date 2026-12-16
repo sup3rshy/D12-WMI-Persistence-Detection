@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB28_principal_admins_wql_service",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB28",
+  "family": "principal-diversity",
+  "description": "Benign service audit registered by BUILTIN\\Administrators (S-1-5-32-544) and activated under SYSTEM.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "principal-diversity",
+    "admins",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

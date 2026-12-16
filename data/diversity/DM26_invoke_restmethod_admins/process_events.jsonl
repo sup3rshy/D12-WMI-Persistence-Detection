@@ -1,0 +1,1 @@
+{"UtcTime": "2026-11-20T09:20:00Z", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "CommandLine": "powershell.exe -NoP -Command \"Invoke-RestMethod http://198.51.100.23/api\"", "User": "BUILTIN\\Administrators"}

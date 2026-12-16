@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB10_emulated_scom_perf_monitor",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB10",
+  "family": "emulated-monitoring",
+  "description": "Emulated (document-derived) SCOM-style CPU threshold mailer under NETWORK SERVICE.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "monitoring",
+    "smtp-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}

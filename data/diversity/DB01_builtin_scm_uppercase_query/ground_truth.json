@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB01_builtin_scm_uppercase_query",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB01",
+  "family": "allowlist-casing",
+  "description": "Built-in SCM Event Log subscription with uppercase WQL query; tests case-insensitive allowlist matching.",
+  "provenance": "normalized-baseline",
+  "tags": [
+    "allowlist",
+    "query-formatting",
+    "baseline"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

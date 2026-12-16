@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM08_malicious_logfile_proc_recon",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM08",
+  "family": "medium-risk-malicious",
+  "description": "Malicious LogFileEventConsumer (+8) masquerading as telemetry and dumping Win32_Process command lines to C:\\Users\\Public.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "medium-risk-consumer",
+    "logfile-consumer",
+    "masquerade",
+    "recon"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB18_dangling_binding_missing_consumer",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB18",
+  "family": "dangling-binding-benign",
+  "description": "Dangling binding left after administrator deleted the target LogFileEventConsumer.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "dangling-binding",
+    "structural",
+    "repo-only"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

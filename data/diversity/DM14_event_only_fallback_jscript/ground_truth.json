@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM14_event_only_fallback_jscript",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM14",
+  "family": "event-only",
+  "description": "Event-only fallback: repository empty, 5861 preserves JScript ActiveScriptEventConsumer with MSXML2.XMLHTTP.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "event-only",
+    "fallback",
+    "activescript",
+    "network"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

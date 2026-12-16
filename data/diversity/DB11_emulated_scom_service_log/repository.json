@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "Ops Service Health Probe",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 300 WHERE TargetInstance ISA 'Win32_Service'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1105",
+      "creator_user": "NT230LAB\\svc_monitoring"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "Ops Service Health Log",
+      "namespace": "root\\subscription",
+      "class": "LogFileEventConsumer",
+      "properties": {
+        "LogFilePath": "C:\\ProgramData\\Monitoring\\service-health.log",
+        "Text": "Service status sample collected"
+      },
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1105",
+      "creator_user": "NT230LAB\\svc_monitoring"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "Ops Service Health Probe",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "Ops Service Health Log",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-21-1004336348-1177238915-682003330-1105"
+    }
+  ]
+}

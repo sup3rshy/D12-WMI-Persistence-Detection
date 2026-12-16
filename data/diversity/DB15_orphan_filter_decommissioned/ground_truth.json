@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB15_orphan_filter_decommissioned",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB15",
+  "family": "orphan-filter-benign",
+  "description": "Leftover decommissioned benign LogicalDisk filter with no consumer or binding.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "orphan-filter",
+    "structural",
+    "repo-only"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

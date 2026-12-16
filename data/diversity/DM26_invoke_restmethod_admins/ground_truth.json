@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM26_invoke_restmethod_admins",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM26",
+  "family": "network-principal",
+  "description": "Invoke-RestMethod TEST-NET-2 call on Win32_Service modification created under BUILTIN\\Administrators with process telemetry.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "network",
+    "principal-diversity",
+    "service-wql",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

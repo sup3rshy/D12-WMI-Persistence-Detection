@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM10_malicious_smtp_exfil_logon",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM10",
+  "family": "medium-risk-malicious",
+  "description": "Malicious SMTPEventConsumer (+10) triggered on Win32_LogonSession (WITHIN 2) with TEST-NET-2 exfiltration URI in body.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "medium-risk-consumer",
+    "smtp-consumer",
+    "network",
+    "logon-wql"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

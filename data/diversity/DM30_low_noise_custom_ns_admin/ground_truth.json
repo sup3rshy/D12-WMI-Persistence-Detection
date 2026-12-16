@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM30_low_noise_custom_ns_admin",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM30",
+  "family": "executable-path-variant",
+  "description": "Custom namespace root\\CustomOps with ExecutablePath set to C:\\Users\\Public\\runner.exe (empty CommandLineTemplate) and duplicate 5861.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "custom-namespace",
+    "executable-path",
+    "duplicate-5861",
+    "principal-diversity"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

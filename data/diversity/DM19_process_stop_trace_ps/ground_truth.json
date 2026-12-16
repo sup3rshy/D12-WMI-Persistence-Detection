@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM19_process_stop_trace_ps",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM19",
+  "family": "wql-process-stop-trace",
+  "description": "Win32_ProcessStopTrace (no WITHIN) launching pwsh.exe -enc with matching WmiPrvSE process telemetry.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "process-trace",
+    "pwsh",
+    "encoded",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

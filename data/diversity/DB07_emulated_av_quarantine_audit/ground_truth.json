@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB07_emulated_av_quarantine_audit",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB07",
+  "family": "emulated-av",
+  "description": "Emulated (document-derived) AV service state audit logging to ProgramData\\SecurityOps.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "av",
+    "hard-negative"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

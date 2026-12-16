@@ -1,0 +1,1 @@
+{"UtcTime": "2026-11-20T09:21:00Z", "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe", "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "CommandLine": "powershell.exe -NoP -c \"([char[]](78,84,50,51,48) -join '') | iex\"", "User": "NT230LAB\\student"}

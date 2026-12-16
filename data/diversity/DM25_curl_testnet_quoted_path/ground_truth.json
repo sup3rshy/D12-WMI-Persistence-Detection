@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DM25_curl_testnet_quoted_path",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM25",
+  "family": "lolbin-network",
+  "description": "Timer triggering curl.exe to TEST-NET-2 with quoted %LOCALAPPDATA% path and WmiPrvSE child telemetry.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "curl",
+    "network",
+    "env-var",
+    "process-telemetry"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

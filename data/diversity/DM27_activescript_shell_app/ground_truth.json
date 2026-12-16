@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DM27_activescript_shell_app",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM27",
+  "family": "activescript-variant",
+  "description": "ActiveScriptEventConsumer using Shell.Application and FileSystemObject under helpdesk principal.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "activescript",
+    "principal-diversity",
+    "user-writable"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

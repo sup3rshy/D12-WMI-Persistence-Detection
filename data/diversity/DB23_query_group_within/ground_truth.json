@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB23_query_group_within",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB23",
+  "family": "wql-group-within",
+  "description": "Benign print-spooler aggregation using WQL GROUP WITHIN 600 clause.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "wql-variant",
+    "group-within",
+    "logfile-consumer"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

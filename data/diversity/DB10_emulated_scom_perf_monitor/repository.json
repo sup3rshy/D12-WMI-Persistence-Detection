@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "collected_at": "2026-11-20T09:05:00Z",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  },
+  "scope": [
+    "root\\subscription"
+  ],
+  "filters": [
+    {
+      "name": "SCOM Processor Watermark",
+      "namespace": "root\\subscription",
+      "event_namespace": "root\\cimv2",
+      "query": "SELECT * FROM __InstanceModificationEvent WITHIN 300 WHERE TargetInstance ISA 'Win32_PerfFormattedData_PerfOS_Processor'",
+      "query_language": "WQL",
+      "creator_sid": "S-1-5-20",
+      "creator_user": "NT AUTHORITY\\NETWORK SERVICE"
+    }
+  ],
+  "consumers": [
+    {
+      "name": "SCOM Processor Mailer",
+      "namespace": "root\\subscription",
+      "class": "SMTPEventConsumer",
+      "properties": {
+        "Subject": "Processor threshold alert on NT230-LAB-SRV",
+        "Message": "Sustained CPU utilization exceeded ops threshold.",
+        "ToLine": "scom-alerts@example.invalid"
+      },
+      "creator_sid": "S-1-5-20",
+      "creator_user": "NT AUTHORITY\\NETWORK SERVICE"
+    }
+  ],
+  "bindings": [
+    {
+      "filter_name": "SCOM Processor Watermark",
+      "filter_namespace": "root\\subscription",
+      "consumer_name": "SCOM Processor Mailer",
+      "consumer_namespace": "root\\subscription",
+      "creator_sid": "S-1-5-20"
+    }
+  ]
+}

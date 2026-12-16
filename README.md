@@ -199,6 +199,7 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 - [`docs/07-dataset-card.md`](docs/07-dataset-card.md) - data card
 - [`docs/08-kich-ban-demo-poc.md`](docs/08-kich-ban-demo-poc.md) - kịch bản quay clip PoC thuần (chạy trực tiếp, show bằng chứng)
 - [`docs/09-kich-ban-demo-dataset.md`](docs/09-kich-ban-demo-dataset.md) - kịch bản quay clip dataset/detector
+- [`docs/10-diversity-benchmark.md`](docs/10-diversity-benchmark.md) - held-out diversity set 60 scenario (SCCM/AV/backup emulated, cấu trúc object, nguồn telemetry, principal)
 - [`reports/slides/D12-WMI-Persistence-Full.pptx`](reports/slides/D12-WMI-Persistence-Full.pptx) - slide hoàn chỉnh 21 trang (editable)
 - [`reports/slides/D12-WMI-Persistence-Full.pdf`](reports/slides/D12-WMI-Persistence-Full.pdf) - bản PDF để trình chiếu
 - [`reports/slides/D12-PoC-Detector-Core-Engine.pptx`](reports/slides/D12-PoC-Detector-Core-Engine.pptx) - bản section 15 trang (PoC + detector), tùy chọn
@@ -207,7 +208,8 @@ Chi tiết từng tiêu chí: [`docs/rubric-mapping.md`](docs/rubric-mapping.md)
 
 ## Giới hạn đã biết
 
-- Dataset vẫn nhỏ (40 scenario) và do nhóm thiết kế; rule weight được chọn thủ công nên có nguy cơ overfit. Kết quả 1.000 ở ngưỡng triage **không** đại diện cho môi trường thật. Bootstrap 95% CI cho strict recall là 0.857-1.000, cho thấy độ bất định vẫn còn với N=40.
+- Dataset primary vẫn nhỏ (40 scenario) và do nhóm thiết kế; rule weight được chọn thủ công nên có nguy cơ overfit. Kết quả 1.000 ở ngưỡng triage **không** đại diện cho môi trường thật. Bootstrap 95% CI cho strict recall là 0.857-1.000, cho thấy độ bất định vẫn còn với N=40.
+- Đã bổ sung **held-out diversity benchmark 60 scenario** (`data/diversity/`, xem [`docs/10-diversity-benchmark.md`](docs/10-diversity-benchmark.md)) để stress-test cấu trúc object, nguồn telemetry, principal, WQL và benign SCCM/AV/backup emulated. Kết quả baseline trung thực: strict TP=28/30, FP=0/30, R=0.933; triage TP=30/30, FP=1/30 (FPR=0.033). 2 strict FN và 1 triage FP là bằng chứng để cải thiện rule/allow-list sau, **không** được tune vào held-out.
 - Chưa có temporal drift, chưa có nhiều phiên bản Windows/Server, và M7 chỉ **mô phỏng** MOF deployment; nhóm chưa chạy `mofcomp` thật. Dataset mở rộng vẫn là dữ liệu tổng hợp, không phải mẫu malware thật.
 - Perturbation suite cho thấy khi đổi principal của benign subscription (SYSTEM -> user), một số mẫu rơi vào hàng đợi *suspicious* (triage FPR 0.8125); strict FPR vẫn 0. Đây là lý do "suspicious" phải là hàng đợi review, không phải auto-block.
 - Detector chỉ đọc được namespace được truyền vào collector. Mặc định `root\subscription`; cần thêm namespace tùy chỉnh khi hunt.

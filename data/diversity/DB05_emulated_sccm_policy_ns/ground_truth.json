@@ -1,0 +1,21 @@
+{
+  "scenario_id": "DB05_emulated_sccm_policy_ns",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB05",
+  "family": "emulated-sccm",
+  "description": "Emulated (document-derived) ConfigMgr policy monitor stored in root\\ccm\\Policy using LogFileEventConsumer.",
+  "provenance": "emulated-from-documentation",
+  "tags": [
+    "emulated-pattern",
+    "doc-derived",
+    "sccm",
+    "custom-namespace"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W11",
+    "os": "Windows 11 23H2 (22631)",
+    "vm": true
+  }
+}

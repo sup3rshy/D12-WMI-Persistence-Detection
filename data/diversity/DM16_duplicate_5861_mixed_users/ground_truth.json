@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DM16_duplicate_5861_mixed_users",
+  "label": 1,
+  "category": "malicious",
+  "variant": "DM16",
+  "family": "duplicate-5861",
+  "description": "Duplicate 5861 activation records (4 activations alternating SYSTEM and student) for rundll32 %APPDATA% consumer.",
+  "provenance": "simulated-diversity",
+  "tags": [
+    "duplicate-5861",
+    "rundll32",
+    "principal-mismatch"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-W10",
+    "os": "Windows 10 22H2 (19045)",
+    "vm": true
+  }
+}

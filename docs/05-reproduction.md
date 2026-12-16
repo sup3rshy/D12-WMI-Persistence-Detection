@@ -352,3 +352,20 @@ rồi chạy detector ở cả hai chế độ (`repository` và `events`).
 | **Detector trên dữ liệu VM thật** | `MALICIOUS 60/100` (R01/R04/R05/R09) | `reports/vm-live/detector-scan.txt` |
 | **Persistence qua reboot** | object 1/1/1 sau boot, marker tạo lại lúc `14:12:15Z`, `verdict=persisted` | `reports/vm-live/reboot/summary.json` |
 | **Cleanup + rollback** | 4 object bị xóa, VM restore `clean-baseline` | `reports/vm-live/reboot/cleanup.txt`, `reports/vm-live/out/cleanup.txt` |
+
+---
+
+## 8. Held-out diversity benchmark (từ 2026-12-16)
+
+Primary 40 scenario và checksum của nó không thay đổi. Bộ held-out 60 scenario
+nằm riêng trong `data/diversity/`:
+
+```bash
+python3 -m simulator.diversity_scenarios --out data/diversity
+python3 -m detector.cli scan --dataset data/diversity   --json-out reports/diversity/alerts.json   --csv-out reports/diversity/per_scenario.csv
+python3 -m evaluation.evaluate_diversity   --dataset data/diversity --reports reports/diversity
+```
+
+Kết quả baseline: strict TP=28/30, FP=0/30; triage TP=30/30, FP=1/30. Xem
+[`docs/10-diversity-benchmark.md`](10-diversity-benchmark.md) và
+[`reports/diversity/summary.md`](../reports/diversity/summary.md).

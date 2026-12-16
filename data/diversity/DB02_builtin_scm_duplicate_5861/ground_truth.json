@@ -1,0 +1,20 @@
+{
+  "scenario_id": "DB02_builtin_scm_duplicate_5861",
+  "label": 0,
+  "category": "benign",
+  "variant": "DB02",
+  "family": "duplicate-5861",
+  "description": "Built-in SCM Event Log subscription with 3 duplicate 5861 activation records across service restarts.",
+  "provenance": "normalized-baseline",
+  "tags": [
+    "allowlist",
+    "duplicate-5861",
+    "baseline"
+  ],
+  "safety": "Inert marker strings or TEST-NET-2 URLs only; no payload was executed.",
+  "host": {
+    "hostname": "NT230-LAB-SRV",
+    "os": "Windows Server 2022 (20348)",
+    "vm": true
+  }
+}
