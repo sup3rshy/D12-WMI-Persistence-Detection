@@ -172,9 +172,10 @@ def _event_5861(
     ]
     if creator_sid:
         lines.append(f"\tCreatorSID = {_sid_literal(creator_sid)};")
+    event_namespace = cim_escape(str(filt.get("event_namespace", "root\\cimv2")))
     lines.extend(
         [
-            f"\tEventNamespace = \"{cim_escape(str(filt.get('event_namespace', 'root\\\\cimv2')))}\";",
+            f"\tEventNamespace = \"{event_namespace}\";",
             f"\tName = \"{cim_escape(str(filt['name']))}\";",
             f"\tQuery = \"{cim_escape(str(filt['query']))}\";",
             f"\tQueryLanguage = \"{cim_escape(str(filt.get('query_language', 'WQL')))}\";",
